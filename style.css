@@ -465,7 +465,9 @@ canvas.heat[data-live] { cursor: crosshair; touch-action: pan-y; }
 
 .tabs {
     display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+    /* one equal column per button, however many there are */
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(0, 1fr);
     margin-top: 14px;
     border: var(--rule) solid var(--ink);
 }
@@ -890,7 +892,7 @@ canvas.heat[data-live] { cursor: crosshair; touch-action: pan-y; }
     .screen.wide canvas.heat { height: auto; aspect-ratio: 2 / 1; }
     .screen.tall canvas.heat { height: auto; aspect-ratio: 4 / 3; }
     /* one per row, so each line has room to read */
-    .tabs { grid-template-columns: minmax(0, 1fr); }
+    .tabs { grid-auto-flow: row; grid-template-columns: minmax(0, 1fr); }
     .tabs [role='tab'] + [role='tab'] { border-left: 0; border-top: var(--rule) solid var(--ink); }
     .tabs [role='tab'] { padding: 14px 14px 16px; }
     .cols .nm { font-size: 11px; }

@@ -4,12 +4,45 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>pcniado — c++/c fan &amp; reverse engineer</title>
-    <meta name="description" content="Pcniado: C/C++ and reverse engineering. Tools for Insomniac Games PC titles (Luna Engine IO Tools, DAT1-GUI, Atmosphere Slots, Custom Suit Damage Patcher).">
-    <meta property="og:title" content="pcniado">
-    <meta property="og:description" content="C/C++, reverse engineering, and tools for Insomniac's PC games.">
+    <title>pcniado — c++ and reverse engineering</title>
+    <meta name="description" content="Pcniado, a C++ developer and reverse engineer from Poland. Made the First Person Camera mod for Marvel's Spider-Man 2 on PC and open-source modding tools for Insomniac's PC games: Luna Engine IO Tools, DAT1-GUI, Atmosphere Slots.">
+    <meta property="og:title" content="pcniado — c++ and reverse engineering">
+    <meta property="og:description" content="The First Person Camera mod for Marvel's Spider-Man 2 on PC, and open-source modding tools for Insomniac's PC games.">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://pcniado.github.io/">
+    <meta property="og:image" content="https://pcniado.github.io/assets/og.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="canonical" href="https://pcniado.github.io/">
+    <script type="application/ld+json">
+{
+      "@context": "https://schema.org",
+      "@type": "Person",
+      "name": "Pcniado",
+      "alternateName": "pcniado",
+      "url": "https://pcniado.github.io/",
+      "image": "https://pcniado.github.io/assets/og.jpg",
+      "description": "C++ developer and reverse engineer from Poland. Modding tools and mods for Insomniac Games' PC titles.",
+      "homeLocation": {
+        "@type": "Country",
+        "name": "Poland"
+      },
+      "knowsAbout": [
+        "C++",
+        "C",
+        "Reverse engineering",
+        "Python",
+        "C#",
+        "Blender add-ons",
+        "Game modding"
+      ],
+      "sameAs": [
+        "https://github.com/Pcniado",
+        "https://next.nexusmods.com/profile/Pcniado"
+      ]
+    }
+    </script>
     <meta name="theme-color" content="#0b0a0e">
     <link rel="icon" href="favicon.svg" type="image/svg+xml">
     <link rel="preload" href="assets/fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -62,12 +95,21 @@
 
             <div class="show" data-show>
                 <div class="frame screen" data-warm>
-                    <canvas class="heat" data-seed="work" data-text="luna engine io tools"
-                        data-set="luna engine io tools|custom suit damage patcher|atmosphere slots|dat1-gui"
+                    <canvas class="heat" data-seed="work" data-text="first person camera"
+                        data-set="first person camera|luna engine io tools|custom suit damage patcher|atmosphere slots|dat1-gui"
                         data-fit="0.88" data-res="3" data-live
                         aria-hidden="true"></canvas>
 
-                    <div class="hud" id="p-luna" role="tabpanel" aria-labelledby="t-luna">
+                    <div class="hud" id="p-fpc" role="tabpanel" aria-labelledby="t-fpc">
+                        <h3 class="sr-only">first person camera</h3>
+                        <div class="go">
+                            <a class="btn" href="https://www.nexusmods.com/marvelsspiderman2/mods/1993" target="_blank" rel="noopener">download<i class="ext" aria-hidden="true"></i></a>
+                            <a class="link" href="https://insider-gaming.com/marvels-spider-man-2-first-person-mode/" target="_blank" rel="noopener">insider gaming article<i class="ext" aria-hidden="true"></i></a>
+                            <a class="link" href="https://games.gg/news/marvels-spider-man-2-gets-a-first-person-camera-mod-on-pc/" target="_blank" rel="noopener">games.gg article<i class="ext" aria-hidden="true"></i></a>
+                            <a class="link" href="https://allthings.how/how-to-install-the-first-person-camera-mod-for-marvel-s-spider-man-2/" target="_blank" rel="noopener">install guide<i class="ext" aria-hidden="true"></i></a>
+                        </div>
+                    </div>
+                    <div class="hud" id="p-luna" role="tabpanel" aria-labelledby="t-luna" hidden>
                         <h3 class="sr-only">luna engine io tools</h3>
                         <div class="go">
                             <a class="btn" href="https://www.nexusmods.com/marvelsspiderman2/mods/1925" target="_blank" rel="noopener">download<i class="ext" aria-hidden="true"></i></a>
@@ -101,7 +143,8 @@
                 </div>
 
                 <div class="tabs" role="tablist" aria-label="projects">
-                    <button type="button" role="tab" id="t-luna" aria-describedby="s-luna" aria-controls="p-luna" aria-selected="true" data-name="luna engine io tools" data-hash="luna-engine-io-tools"><span class="t"><b>luna engine io tools</b><small id="s-luna" aria-hidden="true">models and animations out of insomniac's games and back in, without leaving blender.</small></span></button>
+                    <button type="button" role="tab" id="t-fpc" aria-describedby="s-fpc" aria-controls="p-fpc" aria-selected="true" data-name="first person camera" data-hash="first-person-camera"><span class="t"><b>first person camera</b><small id="s-fpc" aria-hidden="true">marvel's spider-man 2 played in first person, with comfort settings against motion sickness. covered by insider gaming and games.gg.</small></span></button>
+                    <button type="button" role="tab" id="t-luna" aria-describedby="s-luna" aria-controls="p-luna" aria-selected="false" tabindex="-1" data-name="luna engine io tools" data-hash="luna-engine-io-tools"><span class="t"><b>luna engine io tools</b><small id="s-luna" aria-hidden="true">models and animations out of insomniac's games and back in, without leaving blender.</small></span></button>
                     <button type="button" role="tab" id="t-suit" aria-describedby="s-suit" aria-controls="p-suit" aria-selected="false" tabindex="-1" data-name="custom suit damage patcher" data-hash="suit-damage-patcher"><span class="t"><b>custom suit damage patcher</b><small id="s-suit" aria-hidden="true">drop a custom .suit on the exe and battle damage shows up where it should.</small></span></button>
                     <button type="button" role="tab" id="t-atmo" aria-describedby="s-atmo" aria-controls="p-atmo" aria-selected="false" tabindex="-1" data-name="atmosphere slots" data-hash="atmosphere-slots"><span class="t"><b>atmosphere slots</b><small id="s-atmo" aria-hidden="true">custom atmospheres get a slot of their own instead of overwriting a stock weather state.</small></span></button>
                     <button type="button" role="tab" id="t-dat1" aria-describedby="s-dat1" aria-controls="p-dat1" aria-selected="false" tabindex="-1" data-name="dat1-gui" data-hash="dat1-gui"><span class="t"><b>dat1-gui</b><small id="s-dat1" aria-hidden="true">the asset archives behind the pc ports in one window: textures, configs, audio, python.</small></span></button>
