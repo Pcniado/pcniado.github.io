@@ -8,6 +8,7 @@
  *                                 change data-text later and the heat moves over
  *   data-values="173,136,17,..."  one source per value, its area ∝ the value (a chart)
  *   data-live                     keeps moving while on screen; the cursor is warm
+ *                                 (an ancestor with data-warm extends that to the whole element)
  *   data-res="3"                  css pixels per field pixel (lower = finer)
  *   <span class="spot"></span>     next to the canvas: follows the hottest point,
  *                                 like the max marker on a thermal camera
@@ -231,13 +232,15 @@
 
         if (d.live === undefined) return;
 
-        cv.addEventListener('pointermove', e => {
+        // the cursor is warm. inside [data-warm] it heats the field from anywhere in that element
+        const host = cv.closest('[data-warm]') || cv;
+        host.addEventListener('pointermove', e => {
             const r = cv.getBoundingClientRect();
-            st.mouse.x = (e.clientX - r.left) / r.width;
-            st.mouse.y = (e.clientY - r.top) / r.height;
+            st.mouse.x = Math.max(-0.15, Math.min(1.15, (e.clientX - r.left) / r.width));
+            st.mouse.y = Math.max(-0.15, Math.min(1.15, (e.clientY - r.top) / r.height));
             st.mouse.on = true;
         });
-        cv.addEventListener('pointerleave', () => { st.mouse.on = false; });
+        host.addEventListener('pointerleave', () => { st.mouse.on = false; });
 
         let visible = false, raf = 0, last = 0;
         const loop = now => {

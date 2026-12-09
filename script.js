@@ -31,12 +31,15 @@
     const rows = $('#writeup-rows');
     if (rows) {
         rows.innerHTML = list.length ? list.map(a => `
-            <li class="row" id="w-${esc(a.id)}">
-                <span class="when">${esc(a.date)}</span>
-                <span class="t"><a href="${base}article.html?id=${encodeURIComponent(a.id)}">${esc(a.title)}</a></span>
-                <span class="k">${tagline(a.tags || [a.category])}</span>
-                <p class="d">${esc(a.description)}</p>
-            </li>`).join('') : '<li class="row"><span class="t dim">nothing yet.</span></li>';
+            <li id="w-${esc(a.id)}">
+                <span class="ico date">${esc(a.date)}</span>
+                <div class="name">
+                    <h3><a href="${base}article.html?id=${encodeURIComponent(a.id)}">${esc(a.title)}</a></h3>
+                    <p>${esc(a.description)}</p>
+                </div>
+                <p class="kind">${tagline(a.tags || [a.category])}</p>
+                <div class="go"><a class="link" href="${base}article.html?id=${encodeURIComponent(a.id)}">read →</a></div>
+            </li>`).join('') : '<li><span class="ico date"></span><div class="name"><p>nothing yet.</p></div></li>';
     }
 
     const title = $('#article-title');
@@ -57,40 +60,6 @@
             title.textContent = 'no write-up with that id.';
             $('#article-body').innerHTML = '<p>it might have moved, or it never existed. <a href="index.html#writeups">back to the list</a>.</p>';
         }
-    }
-
-    /* ── the work list: one thermal camera, pointed at the project in view ── */
-    const cam = $('#work-cam');
-    const tagged = $$('[data-tag]');
-    if (cam && tagged.length) {
-        const camName = $('.cam-name');
-        let current = null;
-        const show = li => {
-            if (!li || li === current) return;
-            current = li;
-            tagged.forEach(x => x.classList.toggle('on', x === li));
-            cam.dataset.text = li.dataset.tag;
-            if (camName) camName.textContent = $('h3 a', li).textContent.trim();
-        };
-        // the row nearest the middle of the screen
-        let queued = false;
-        const pick = () => {
-            queued = false;
-            const mid = innerHeight / 2;
-            let best = tagged[0], bestD = Infinity;
-            tagged.forEach(li => {
-                const r = li.getBoundingClientRect();
-                const dist = r.top > mid ? r.top - mid : r.bottom < mid ? mid - r.bottom : 0;
-                if (dist < bestD) { bestD = dist; best = li; }
-            });
-            show(best);
-        };
-        addEventListener('scroll', () => { if (!queued) { queued = true; requestAnimationFrame(pick); } }, { passive: true });
-        tagged.forEach(li => {
-            li.addEventListener('pointerenter', () => show(li));
-            li.addEventListener('focusin', () => show(li));
-        });
-        pick();
     }
 
     /* ── toast ───────────────────────────────────────────────── */
