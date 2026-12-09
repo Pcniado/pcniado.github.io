@@ -5,6 +5,10 @@
  *   data-text="pcniado"           letters become the heat sources
  *   data-fit="0.9" data-gain="1"  how wide the text is set, how hot it runs
  *   data-size="0.5"               text height as a share of the field, so tags match
+ *   data-y="0.4" data-band="0.6"  where the text sits, how much height two lines may take
+ *   data-lines="2"                at most this many lines
+ *                                 (--heat-y, --heat-band, --heat-size, --heat-lines in css win, so a breakpoint can move the text)
+ *   data-set="a|b|c"              every text this field will show: all get one size
  *                                 change data-text later and the heat moves over
  *   data-values="173,136,17,..."  one source per value, its area ∝ the value (a chart)
  *   data-live                     keeps moving while on screen; the cursor is warm
@@ -90,21 +94,61 @@
         return a;
     }
 
-    function textMask(text, w, h, fill, scale) {
+    // the text as a heat source. long text breaks onto more lines when that
+    // lets it be bigger. with a set of texts, every one is set at the size
+    // the longest needs, so switching between them keeps the letters the same size.
+    function textMask(text, w, h, o) {
         const c = document.createElement('canvas');
         c.width = w;
         c.height = h;
         const ctx = c.getContext('2d');
         const family = getComputedStyle(document.documentElement).getPropertyValue('--display').trim() || 'sans-serif';
-        let size = h * (scale || 0.72);
-        ctx.font = `900 ${size}px ${family}`;
-        const fit = (w * fill) / ctx.measureText(text).width;
-        size = Math.min(size, size * fit);
+        const LH = 0.92;
+        const width = (s, size) => { ctx.font = `900 ${size}px ${family}`; return ctx.measureText(s).width; };
+        // the narrowest way to set s on n lines (words stay whole, in order)
+        const setOn = (s, n) => {
+            const words = s.split(' ');
+            if (n > words.length) return null;
+            let best = null;
+            const walk = (from, left, acc) => {
+                if (left === 1) {
+                    const rows = [...acc, words.slice(from).join(' ')];
+                    const wide = Math.max(...rows.map(r => width(r, 100)));
+                    if (!best || wide < best.wide) best = { rows, wide };
+                    return;
+                }
+                for (let i = from + 1; i <= words.length - left + 1; i++) walk(i, left - 1, [...acc, words.slice(from, i).join(' ')]);
+            };
+            walk(0, n, []);
+            return best;
+        };
+        const maxSize = h * o.scale;
+        const fits = (set, n) => Math.min(maxSize, (100 * w * o.fill) / set.wide, n > 1 ? (h * o.band) / (n * LH) : Infinity);
+        // more lines only when that lets the text be clearly bigger
+        const biggest = s => {
+            let size = 0;
+            for (let n = 1; n <= o.lines; n++) {
+                const set = setOn(s, n);
+                if (!set) break;
+                const z = fits(set, n);
+                if (z > size * 1.12) size = z;
+            }
+            return size;
+        };
+        const size = Math.min(...(o.set && o.set.length ? o.set : [text]).map(biggest), biggest(text));
+        // at that size, the fewest lines that fit
+        let rows = [text];
+        for (let n = 1; n <= o.lines; n++) {
+            const set = setOn(text, n);
+            if (!set) break;
+            rows = set.rows;
+            if (fits(set, n) >= size - 0.5) break;
+        }
         ctx.font = `900 ${size}px ${family}`;
         ctx.fillStyle = '#fff';
         ctx.textAlign = 'center';
         ctx.textBaseline = 'middle';
-        ctx.fillText(text, w / 2, h * 0.53);
+        rows.forEach((r, i) => ctx.fillText(r, w / 2, h * o.y + (i - (rows.length - 1) / 2) * size * LH));
         const px = ctx.getImageData(0, 0, w, h).data;
         const m = new Float32Array(w * h);
         for (let i = 0; i < m.length; i++) m[i] = px[i * 4] / 255;
@@ -123,7 +167,14 @@
         const res = +d.res || 4;
         const ctx = cv.getContext('2d');
         const st = { w: 0, h: 0, img: null, mask: null, prev: null, k: 1, t: rand() * 100, mouse: { x: 0.5, y: 0.5, heat: 0, on: false } };
-        const makeMask = () => d.text ? textMask(d.text, st.w, st.h, +d.fit || 0.74, +d.size) : null;
+        const css = (name, attr, def) => parseFloat(getComputedStyle(cv).getPropertyValue(name)) || +attr || def;
+        const makeMask = () => d.text ? textMask(d.text, st.w, st.h, {
+            fill: +d.fit || 0.74, scale: css('--heat-size', d.size, 0.72),
+            y: css('--heat-y', d.y, 0.53), band: css('--heat-band', d.band, 0.8), lines: css('--heat-lines', d.lines, 2),
+            set: d.set ? d.set.split('|') : null,
+        }) : null;
+        // a heavily blurred copy: mid-change, the heat spreads out before it gathers again
+        const soften = m => m && blur(Float32Array.from(m), st.w, st.h, Math.max(2, Math.round(st.h / 9)));
         const spot = cv.parentElement.querySelector('.spot');
         const spotLabel = spot && spot.querySelector('b');
         const sp = { x: -1, y: -1 };
@@ -153,14 +204,14 @@
         function size() {
             const r = cv.getBoundingClientRect();
             // small canvases get finer pixels, so text stays legible on phones
-            const px = Math.max(1.5, Math.min(res, r.width / 170));
+            const px = Math.max(1.5, Math.min(res, r.width / 210));
             const w = Math.max(8, Math.round(r.width / px)), h = Math.max(8, Math.round(r.height / px));
             if (w === st.w && h === st.h) return false;
             st.w = cv.width = w;
             st.h = cv.height = h;
             st.img = ctx.createImageData(w, h);
             st.mask = makeMask();
-            st.prev = null;
+            st.prev = st.prevSoft = st.maskSoft = null;
             st.k = 1;
             return true;
         }
@@ -168,6 +219,7 @@
         function frame() {
             const { w, h, img, mask, t, mouse, k } = st;
             const prev = k < 1 ? st.prev : null;
+            const ps = st.prevSoft, ms = st.maskSoft, spread = Math.sin(Math.PI * k);
             if (!w) return;
             const px = img.data, aspect = w / h, colw = aspect / blobs.length;
             const g = rand;
@@ -185,7 +237,12 @@
                     }
                     if (mask) {
                         const i = y * w + x;
-                        f += (prev ? prev[i] + (mask[i] - prev[i]) * k : mask[i]) * gain;
+                        let mv = mask[i];
+                        if (prev) {
+                            // morph: crossfade the letters and blend toward the spread-out heat halfway through
+                            mv = (prev[i] + (mask[i] - prev[i]) * k) * (1 - spread) + (ps[i] + (ms[i] - ps[i]) * k) * spread;
+                        }
+                        f += mv * gain;
                     }
                     if (mouse.heat > 0.01) {
                         const dx = (u - mouse.x) * aspect, dy = v - mouse.y;
@@ -226,6 +283,8 @@
             if (!st.w) return;
             st.prev = st.k < 1 && st.prev ? st.prev.map((p, i) => p + (st.mask[i] - p) * st.k) : st.mask;
             st.mask = makeMask();
+            st.prevSoft = soften(st.prev);
+            st.maskSoft = soften(st.mask);
             st.k = d.live === undefined || reduced ? 1 : 0;
             frame();
         }).observe(cv, { attributes: true, attributeFilter: ['data-text'] });
@@ -250,7 +309,7 @@
                 const dt = Math.min(0.1, (now - (last || now)) / 1000);
                 last = now;
                 if (!reduced) st.t += dt;
-                if (st.k < 1) st.k = Math.min(1, st.k + dt / 0.6);
+                if (st.k < 1) st.k = Math.min(1, st.k + dt / 0.9);
                 const m = st.mouse;
                 m.heat += ((m.on ? 1 : 0) - m.heat) * (m.on ? 0.12 : 0.04);
                 frame();

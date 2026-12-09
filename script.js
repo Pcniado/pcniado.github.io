@@ -62,6 +62,38 @@
         }
     }
 
+    /* ── work: project buttons switch the thermal screen ───── */
+    $$('[data-show]').forEach(show => {
+        const heat = $('canvas.heat', show);
+        const tabs = $$('[role="tab"]', show);
+        const select = (tab, focus) => {
+            tabs.forEach(t => {
+                const on = t === tab;
+                t.setAttribute('aria-selected', String(on));
+                t.tabIndex = on ? 0 : -1;
+                document.getElementById(t.getAttribute('aria-controls')).hidden = !on;
+            });
+            if (heat) heat.dataset.text = tab.dataset.name;
+            if (focus) tab.focus();
+        };
+        tabs.forEach((t, i) => {
+            t.addEventListener('click', () => select(t));
+            t.addEventListener('keydown', e => {
+                const k = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key];
+                if (k) { e.preventDefault(); select(tabs[(i + k + tabs.length) % tabs.length], true); }
+                else if (e.key === 'Home') { e.preventDefault(); select(tabs[0], true); }
+                else if (e.key === 'End') { e.preventDefault(); select(tabs[tabs.length - 1], true); }
+            });
+        });
+        // old links to a project (#dat1-gui) open that project here
+        const fromHash = () => {
+            const t = tabs.find(x => x.dataset.hash === location.hash.slice(1));
+            if (t) { select(t); show.scrollIntoView({ block: 'center' }); }
+        };
+        fromHash();
+        addEventListener('hashchange', fromHash);
+    });
+
     /* ── toast ───────────────────────────────────────────────── */
     const toast = (() => {
         let el, timer;
