@@ -4,267 +4,223 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Insomniac Modding | Pcniado</title>
+    <title>insomniac modding tools — pcniado</title>
     <meta name="description"
         content="Tools by Pcniado for modding Insomniac Games PC titles: Luna Engine IO Tools, Custom Suit Damage Patcher, Atmosphere Slots and DAT1-GUI.">
-    <meta property="og:title" content="Insomniac Modding | Pcniado">
+    <meta property="og:title" content="insomniac modding tools — pcniado">
     <meta property="og:description"
         content="Tools for modding Insomniac Games PC titles: Luna Engine IO Tools, Custom Suit Damage Patcher, Atmosphere Slots and DAT1-GUI.">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://pcniado.github.io/insomniac/">
-    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
-    <link rel="stylesheet"
-        href="https://cdnjs.cloudflare.com/ajax/libs/hack-font/3.3.0/web/hack.min.css">
+    <meta name="theme-color" content="#0b0a0e">
+    <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+    <link rel="preload" href="../assets/fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="../assets/fonts/ibm-plex-mono-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="../style.css">
 </head>
 
-<body>
-    <canvas id="particle-canvas"></canvas>
+<body data-base="../">
+    <a class="skip" href="#tools">skip to the tools</a>
 
-    <nav class="top-nav">
-        <div class="logo">Pcniado</div>
-        <div class="links">
-            <a href="../index.html#hero">Home</a>
-            <a href="../index.html#projects">Projects</a>
-            <a href="../index.html#writeups">Write-ups</a>
-            <a href="index.html" aria-current="page">Insomniac</a>
-            <a href="gallery.html">Gallery</a>
+    <header class="nav">
+        <div class="wrap">
+            <a class="brand" href="../">pcniado</a>
+            <nav class="nav-links" aria-label="main">
+                <a href="../#work">work</a>
+                <a href="./" aria-current="page">insomniac</a>
+                <a href="../#writeups">write-ups</a>
+                <a href="gallery.html" class="opt">archive</a>
+            </nav>
         </div>
-    </nav>
+        <div class="progress"></div>
+    </header>
 
-    <main>
-        <section class="hero-section compact">
-            <div class="hero-content">
-                <div class="badge">/insomniac</div>
-                <h1>Insomniac <br><span class="gradient-text">Modding Tools</span></h1>
-                <p class="bio">Getting things in and out of Insomniac's PC games — models, animations, suits,
-                    atmospheres, archives. I write the tooling, other people build the mods. Most of it is open
+    <main id="top">
+        <section class="hero wrap g" aria-labelledby="tools-h">
+            <h1 class="title" id="tools-h">insomniac<br>modding tools</h1>
+
+            <div class="about g">
+                <p class="lead">getting things in and out of insomniac's pc games: models, animations, suits,
+                    atmospheres, archives. i write the tooling, other people build the mods. most of it is open
                     source.</p>
-                <div class="socials">
-                    <a href="#tools" class="btn primary">Browse Tools</a>
-                    <a href="gallery.html" class="btn secondary">Archive Gallery</a>
-                    <a href="https://next.nexusmods.com/profile/Pcniado" target="_blank" rel="noopener"
-                        class="btn secondary">Nexus Profile</a>
-                </div>
             </div>
         </section>
 
-        <section id="tools" class="section">
-            <h2 class="section-title">Tools</h2>
+        <section class="part wrap" id="tools" data-share aria-labelledby="tools-h2">
+            <header class="part-head">
+                <h2 id="tools-h2">tools</h2>
+            </header>
 
-            <!-- Luna Engine IO Tools -->
-            <article class="project-card featured ascii-box tool-card" id="lunaengineio">
-                <div class="card-content">
-                    <h3>Luna Engine IO Tools</h3>
-                    <p>Pulls models and animations out of the game and puts them back, without leaving Blender.
-                        Compiled <code>.model</code> files and <code>.animclip</code> animations both round-trip, with
-                        the rig, shape keys and camera data coming along.</p>
-                    <details>
-                        <summary>More info</summary>
-                        <div class="details-body">
-                            <ul>
-                                <li>Import one or more compiled <code>.model</code> files; export selected model
-                                    hierarchies back to Luna Engine format.</li>
-                                <li>Import <code>.animclip</code> files and apply them to an existing armature or
-                                    camera.</li>
-                                <li>Shape key management for Morph2 deformations.</li>
-                                <li>Ziva2 rig evaluation tools.</li>
-                                <li>Camera animation support alongside skeletal animation.</li>
-                            </ul>
-                            <p class="req"><span>Requires</span> Blender 5.0.0 or newer. Python 3.x ships with Blender —
-                                no external dependencies.</p>
-                            <p class="req"><span>Install</span> download the repo, put the files in a folder named
-                                <code>luna_engine_io_tools</code>, then install it from Blender's Add-ons preferences.
-                            </p>
+            <div class="show" data-show>
+                <div class="frame screen" data-warm>
+                    <canvas class="heat" data-seed="tools" data-text="luna engine io tools"
+                        data-set="luna engine io tools|custom suit damage patcher|atmosphere slots|dat1-gui"
+                        data-fit="0.88" data-res="3" data-live aria-hidden="true"></canvas>
+
+                    <div class="hud" id="h-luna">
+                        <div class="go">
+                            <a class="btn" href="https://www.nexusmods.com/marvelsspiderman2/mods/1925" target="_blank" rel="noopener">nexus ↗</a>
+                            <a class="link" href="https://github.com/Pcniado/luna_engine_io_tools" target="_blank" rel="noopener">source ↗</a>
+                            <a class="link" href="https://github.com/Pcniado/luna_engine_io_tools#readme" target="_blank" rel="noopener">readme ↗</a>
+                            <a class="link" href="img/lunaengineio.webp">screenshot ↗</a>
                         </div>
-                    </details>
-                    <div class="actions">
-                        <a href="https://www.nexusmods.com/marvelsspiderman2/mods/1925" target="_blank" rel="noopener"
-                            class="btn text-btn">Download (Nexus) &rarr;</a>
-                        <a href="https://github.com/Pcniado/luna_engine_io_tools" target="_blank" rel="noopener"
-                            class="btn text-btn">Source &rarr;</a>
-                        <a href="https://github.com/Pcniado/luna_engine_io_tools#readme" target="_blank" rel="noopener"
-                            class="btn text-btn">Readme &rarr;</a>
+                    </div>
+                    <div class="hud" id="h-suit" hidden>
+                        <div class="go">
+                            <a class="btn" href="https://www.nexusmods.com/marvelsspiderman2/mods/2196" target="_blank" rel="noopener">nexus ↗</a>
+                            <span class="link off">source: coming soon</span>
+                            <a class="link" href="img/suitdamagepatcher.webp">banner ↗</a>
+                        </div>
+                    </div>
+                    <div class="hud" id="h-atmo" hidden>
+                        <div class="go">
+                            <a class="btn" href="https://www.nexusmods.com/marvelsspiderman2/mods/2302" target="_blank" rel="noopener">core ↗</a>
+                            <a class="link" href="https://www.nexusmods.com/marvelsspiderman2/mods/2300" target="_blank" rel="noopener">sdk ↗</a>
+                            <a class="link" href="https://www.nexusmods.com/marvelsspiderman2/mods/2301" target="_blank" rel="noopener">converter ↗</a>
+                            <span class="link off">source: coming soon</span>
+                            <a class="link" href="img/atmosphereslots.webp">screenshot ↗</a>
+                        </div>
+                    </div>
+                    <div class="hud" id="h-dat1" hidden>
+                        <div class="go">
+                            <a class="btn" href="https://github.com/Pcniado/DAT1-GUI/releases" target="_blank" rel="noopener">releases ↗</a>
+                            <a class="link" href="https://github.com/Pcniado/DAT1-GUI" target="_blank" rel="noopener">source ↗</a>
+                            <a class="link" href="https://github.com/Pcniado/DAT1-GUI/issues" target="_blank" rel="noopener">issues ↗</a>
+                            <a class="link" href="img/dat1gui.webp">screenshot ↗</a>
+                        </div>
                     </div>
                 </div>
-            </article>
 
-            <!-- Custom Suit Damage Patcher -->
-            <article class="project-card featured ascii-box tool-card" id="suitdamagepatcher">
-                <div class="card-content">
-                    <h3>Custom Suit Damage Patcher</h3>
-                    <p>Custom suits usually come out with damage broken — effects missing, mapped to the wrong spot, or
-                        just invisible in gameplay. Drop the <code>.suit</code> on the exe and it rewrites the meshes
-                        and materials so the damage lands where it should.</p>
-                    <details>
-                        <summary>More info</summary>
-                        <div class="details-body">
-                            <ul>
-                                <li>Drag and drop a <code>.suit</code>, <code>.modular</code>, or even a
-                                    <code>.zip</code> / <code>.rar</code> / <code>.7z</code> onto
-                                    <code>SuitDamageTool.exe</code>.</li>
-                                <li>The tool walks the meshes and materials and writes the damage mapping for you.</li>
-                                <li>Install the newly generated file with Overstrike.</li>
-                            </ul>
-                            <p class="req"><span>Note</span> the same model work also enables x-ray behaviour on custom
-                                suits.</p>
-                        </div>
-                    </details>
-                    <div class="actions">
-                        <a href="https://www.nexusmods.com/marvelsspiderman2/mods/2196" target="_blank" rel="noopener"
-                            class="btn text-btn">Download (Nexus) &rarr;</a>
-                        <span class="btn text-btn soon">Source — coming soon</span>
-                    </div>
+                <div class="tabs" role="tablist" aria-label="tools">
+                    <button type="button" role="tab" id="t-luna" aria-describedby="s-luna" aria-controls="h-luna d-luna" aria-selected="true" data-name="luna engine io tools" data-hash="lunaengineio"><span class="t"><b>luna engine io tools</b><small id="s-luna" aria-hidden="true">models and animations out of insomniac's games and back in, without leaving blender.</small></span></button>
+                    <button type="button" role="tab" id="t-suit" aria-describedby="s-suit" aria-controls="h-suit d-suit" aria-selected="false" tabindex="-1" data-name="custom suit damage patcher" data-hash="suitdamagepatcher"><span class="t"><b>custom suit damage patcher</b><small id="s-suit" aria-hidden="true">drop a custom .suit on the exe and battle damage shows up where it should.</small></span></button>
+                    <button type="button" role="tab" id="t-atmo" aria-describedby="s-atmo" aria-controls="h-atmo d-atmo" aria-selected="false" tabindex="-1" data-name="atmosphere slots" data-hash="atmosphereslots"><span class="t"><b>atmosphere slots</b><small id="s-atmo" aria-hidden="true">custom atmospheres get a slot of their own instead of overwriting a stock weather state.</small></span></button>
+                    <button type="button" role="tab" id="t-dat1" aria-describedby="s-dat1" aria-controls="h-dat1 d-dat1" aria-selected="false" tabindex="-1" data-name="dat1-gui" data-hash="dat1gui"><span class="t"><b>dat1-gui</b><small id="s-dat1" aria-hidden="true">the asset archives behind the pc ports in one window: textures, configs, audio, python.</small></span></button>
                 </div>
-            </article>
 
-            <!-- Atmosphere -->
-            <article class="project-card featured ascii-box tool-card" id="atmosphereslots">
-                <div class="card-content">
-                    <h3>Atmosphere Slots</h3>
-                    <p>Adds new atmosphere slots on top of the vanilla ones, so a custom atmosphere gets its own slot
-                        instead of overwriting a stock weather state. Three pieces: an SDK for building atmospheres, a
-                        core mod everyone installs to run them, and a converter for older mods.</p>
-                    <details>
-                        <summary>More info</summary>
-                        <div class="details-body">
-                            <ul>
-                                <li><strong>Atmosphere Slots SDK</strong> — for mod authors. The kit for making an
-                                    atmosphere that lives in its own slot.</li>
-                                <li><strong>Atmosphere Slots Core</strong> — for everyone. Required by any mod that adds
-                                    a new atmosphere slot; vanilla slots stay untouched.</li>
-                                <li><strong>Atmosphere Slot Converter</strong> — experimental. Moves existing atmosphere
-                                    mods over to the new slots.</li>
+                <div class="sheet">
+                    <div class="docs" id="d-luna" role="tabpanel" aria-labelledby="t-luna" tabindex="0">
+                        <div class="txt">
+                            <h3>luna engine io tools</h3>
+                            <p>pulls models and animations out of the game and puts them back, without leaving blender.
+                                compiled <code>.model</code> files and <code>.animclip</code> animations both round-trip, and
+                                the rig, shape keys and camera data come along.</p>
+                            <ul class="does">
+                                <li>import one or more compiled <code>.model</code> files; export selected model hierarchies
+                                    back to luna engine format.</li>
+                                <li>import <code>.animclip</code> files and apply them to an existing armature or camera.</li>
+                                <li>shape key management for morph2 deformations.</li>
+                                <li>ziva2 rig evaluation tools.</li>
+                                <li>camera animation support alongside skeletal animation.</li>
                             </ul>
-                            <p class="req"><span>Requires</span> Script Support enabled in Overstrike.</p>
                         </div>
-                    </details>
-                    <div class="actions">
-                        <a href="https://www.nexusmods.com/marvelsspiderman2/mods/2300" target="_blank" rel="noopener"
-                            class="btn text-btn">SDK &rarr;</a>
-                        <a href="https://www.nexusmods.com/marvelsspiderman2/mods/2302" target="_blank" rel="noopener"
-                            class="btn text-btn">Slots Core &rarr;</a>
-                        <a href="https://www.nexusmods.com/marvelsspiderman2/mods/2301" target="_blank" rel="noopener"
-                            class="btn text-btn">Converter &rarr;</a>
-                        <span class="btn text-btn soon">Source — coming soon</span>
+                        <dl class="spec">
+                            <dt>requires</dt><dd>blender 5.0.0 or newer. python ships with blender, no external
+                                dependencies.</dd>
+                            <dt>install</dt><dd>download the repo, put the files in a folder named
+                                <code>luna_engine_io_tools</code>, then install it from blender's add-ons preferences.</dd>
+                        </dl>
                     </div>
-                </div>
-            </article>
 
-            <!-- DAT1-GUI -->
-            <article class="project-card featured ascii-box tool-card" id="dat1gui">
-                <div class="card-content">
-                    <h3>DAT1-GUI</h3>
-                    <p>Open up the asset archives behind the PC ports and actually work in them — textures, configs and
-                        audio in one window, with Python scripting for when clicking through gets old. Built on top of
-                        Tkachov's original Modding Tool.</p>
-                    <details>
-                        <summary>More info</summary>
-                        <div class="details-body">
-                            <ul>
-                                <li>Project system so your work is preserved between sessions.</li>
-                                <li>Sandboxed Python scripting.</li>
-                                <li>Texture viewer and config editor.</li>
+                    <div class="docs" id="d-suit" role="tabpanel" aria-labelledby="t-suit" tabindex="0" hidden>
+                        <div class="txt">
+                            <h3>custom suit damage patcher</h3>
+                            <p>custom suits usually come out with damage broken: effects missing, mapped to the wrong spot,
+                                or just invisible in gameplay. drop the <code>.suit</code> on the exe and it rewrites the meshes
+                                and materials so the damage lands where it should.</p>
+                            <ul class="does">
+                                <li>drag and drop a <code>.suit</code>, <code>.modular</code>, or even a <code>.zip</code> /
+                                    <code>.rar</code> / <code>.7z</code> onto <code>SuitDamageTool.exe</code>.</li>
+                                <li>the tool walks the meshes and materials and writes the damage mapping for you.</li>
+                                <li>install the newly generated file with overstrike.</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="docs" id="d-atmo" role="tabpanel" aria-labelledby="t-atmo" tabindex="0" hidden>
+                        <div class="txt">
+                            <h3>atmosphere slots</h3>
+                            <p>adds new atmosphere slots on top of the vanilla ones, so a custom atmosphere gets its own slot
+                                instead of overwriting a stock weather state. three pieces: an sdk for building atmospheres, a
+                                core mod everyone installs to run them, and a converter for older mods.</p>
+                            <ul class="does">
+                                <li><b>sdk</b>: for mod authors. the kit for making an atmosphere that lives in its own slot.</li>
+                                <li><b>core</b>: for everyone. required by any mod that adds a new atmosphere slot; vanilla
+                                    slots stay untouched.</li>
+                                <li><b>converter</b>: experimental. moves existing atmosphere mods over to the new slots.</li>
+                            </ul>
+                        </div>
+                        <dl class="spec">
+                            <dt>requires</dt><dd>script support enabled in overstrike.</dd>
+                        </dl>
+                    </div>
+
+                    <div class="docs" id="d-dat1" role="tabpanel" aria-labelledby="t-dat1" tabindex="0" hidden>
+                        <div class="txt">
+                            <h3>dat1-gui</h3>
+                            <p>open up the asset archives behind the pc ports and actually work in them: textures, configs and
+                                audio in one window, with python scripting for when clicking through gets old. built on top of
+                                tkachov's original modding tool.</p>
+                            <ul class="does">
+                                <li>project system so your work is preserved between sessions.</li>
+                                <li>sandboxed python scripting.</li>
+                                <li>texture viewer and config editor.</li>
                                 <li><code>.wem</code> audio naming plus a built-in player (vgmstream).</li>
                             </ul>
-                            <p class="req"><span>Requires</span> .NET 7.0 Desktop Runtime.</p>
-                            <p class="req"><span>Start</span> grab the newest build from Releases, run
-                                <code>DAT1-GUI.exe</code>, then open a table of contents file from the File menu.</p>
                         </div>
-                    </details>
-                    <div class="actions">
-                        <a href="https://github.com/Pcniado/DAT1-GUI/releases" target="_blank" rel="noopener"
-                            class="btn text-btn">Download &rarr;</a>
-                        <a href="https://github.com/Pcniado/DAT1-GUI" target="_blank" rel="noopener"
-                            class="btn text-btn">Source &rarr;</a>
-                        <a href="https://github.com/Pcniado/DAT1-GUI/issues" target="_blank" rel="noopener"
-                            class="btn text-btn">Issues &rarr;</a>
+                        <dl class="spec">
+                            <dt>requires</dt><dd>.net 7.0 desktop runtime.</dd>
+                            <dt>start</dt><dd>grab the newest build from releases, run <code>DAT1-GUI.exe</code>, then open a
+                                table of contents file from the file menu.</dd>
+                        </dl>
                     </div>
                 </div>
-            </article>
+            </div>
         </section>
 
-
-        <section id="also" class="section">
-            <h2 class="section-title">Also</h2>
-            <div class="grid">
-                <article class="card ascii-box">
-                    <div class="card-header">
-                        <span class="date">[ repo ]</span>
-                        <span class="category">/ data</span>
+        <section class="part wrap" id="also" data-share aria-labelledby="also-h">
+            <header class="part-head">
+                <h2 id="also-h">also</h2>
+            </header>
+            <ol class="list plain">
+                <li>
+                    <div class="name">
+                        <h3><a href="https://github.com/Pcniado/IGHASHES" target="_blank" rel="noopener">ighashes</a></h3>
+                        <p>asset name hash lists: what turns opaque archive ids back into readable file names.</p>
                     </div>
-                    <h3>IGHASHES</h3>
-                    <p>Asset name hash lists — what turns opaque archive IDs back into readable file names.</p>
-                    <a href="https://github.com/Pcniado/IGHASHES" target="_blank" rel="noopener" class="read-more">&gt;
-                        ./open</a>
-                </article>
-            </div>
-            <p class="disclaimer">Not affiliated with or endorsed by Insomniac Games. All tools are unofficial,
-                community made, and for use with legally owned copies of the games.</p>
+                    <span class="go" aria-hidden="true">↗</span>
+                </li>
+                <li>
+                    <div class="name">
+                        <h3><a href="gallery.html">archive gallery</a></h3>
+                        <p>352 images from insomniac playtest surveys, deduplicated and searchable.</p>
+                    </div>
+                    <span class="go" aria-hidden="true">→</span>
+                </li>
+            </ol>
+            <p class="note">not affiliated with or endorsed by insomniac games. all tools are unofficial, community
+                made, and for use with legally owned copies of the games.</p>
         </section>
     </main>
 
-    <footer>
-        <p>&copy; 2024–2026 Pcniado. Built with <span style="color: var(--accent);">♥</span> in Poland.</p>
+    <footer class="foot">
+        <div class="wrap g">
+            <div class="code">
+                <svg class="barcode" viewBox="0 0 379.5 46" preserveAspectRatio="none" role="img" aria-label="barcode: github.com/Pcniado"><rect x="15.0" y="0" width="3.0" height="46"/><rect x="19.5" y="0" width="1.5" height="46"/><rect x="24.0" y="0" width="1.5" height="46"/><rect x="31.5" y="0" width="1.5" height="46"/><rect x="36.0" y="0" width="3.0" height="46"/><rect x="40.5" y="0" width="1.5" height="46"/><rect x="48.0" y="0" width="1.5" height="46"/><rect x="55.5" y="0" width="3.0" height="46"/><rect x="60.0" y="0" width="1.5" height="46"/><rect x="64.5" y="0" width="1.5" height="46"/><rect x="69.0" y="0" width="6.0" height="46"/><rect x="76.5" y="0" width="1.5" height="46"/><rect x="81.0" y="0" width="1.5" height="46"/><rect x="85.5" y="0" width="3.0" height="46"/><rect x="94.5" y="0" width="1.5" height="46"/><rect x="97.5" y="0" width="1.5" height="46"/><rect x="102.0" y="0" width="6.0" height="46"/><rect x="111.0" y="0" width="1.5" height="46"/><rect x="114.0" y="0" width="1.5" height="46"/><rect x="118.5" y="0" width="1.5" height="46"/><rect x="126.0" y="0" width="3.0" height="46"/><rect x="130.5" y="0" width="1.5" height="46"/><rect x="135.0" y="0" width="3.0" height="46"/><rect x="141.0" y="0" width="4.5" height="46"/><rect x="147.0" y="0" width="1.5" height="46"/><rect x="154.5" y="0" width="1.5" height="46"/><rect x="157.5" y="0" width="3.0" height="46"/><rect x="163.5" y="0" width="1.5" height="46"/><rect x="169.5" y="0" width="6.0" height="46"/><rect x="177.0" y="0" width="1.5" height="46"/><rect x="180.0" y="0" width="6.0" height="46"/><rect x="187.5" y="0" width="4.5" height="46"/><rect x="193.5" y="0" width="1.5" height="46"/><rect x="196.5" y="0" width="1.5" height="46"/><rect x="199.5" y="0" width="4.5" height="46"/><rect x="207.0" y="0" width="3.0" height="46"/><rect x="213.0" y="0" width="4.5" height="46"/><rect x="219.0" y="0" width="4.5" height="46"/><rect x="225.0" y="0" width="3.0" height="46"/><rect x="229.5" y="0" width="1.5" height="46"/><rect x="237.0" y="0" width="1.5" height="46"/><rect x="240.0" y="0" width="3.0" height="46"/><rect x="246.0" y="0" width="3.0" height="46"/><rect x="255.0" y="0" width="1.5" height="46"/><rect x="258.0" y="0" width="1.5" height="46"/><rect x="262.5" y="0" width="1.5" height="46"/><rect x="270.0" y="0" width="3.0" height="46"/><rect x="274.5" y="0" width="1.5" height="46"/><rect x="279.0" y="0" width="1.5" height="46"/><rect x="283.5" y="0" width="1.5" height="46"/><rect x="286.5" y="0" width="3.0" height="46"/><rect x="295.5" y="0" width="1.5" height="46"/><rect x="303.0" y="0" width="1.5" height="46"/><rect x="307.5" y="0" width="3.0" height="46"/><rect x="312.0" y="0" width="1.5" height="46"/><rect x="318.0" y="0" width="6.0" height="46"/><rect x="325.5" y="0" width="1.5" height="46"/><rect x="328.5" y="0" width="3.0" height="46"/><rect x="333.0" y="0" width="6.0" height="46"/><rect x="340.5" y="0" width="3.0" height="46"/><rect x="345.0" y="0" width="3.0" height="46"/><rect x="352.5" y="0" width="4.5" height="46"/><rect x="358.5" y="0" width="1.5" height="46"/><rect x="361.5" y="0" width="3.0" height="46"/></svg>
+            </div>
+            <div class="who">
+                <p>© 2024–2026 pcniado · made in poland</p>
+            </div>
+            <nav aria-label="elsewhere">
+                <a href="https://github.com/Pcniado" target="_blank" rel="noopener">github ↗</a>
+                <a href="https://next.nexusmods.com/profile/Pcniado" target="_blank" rel="noopener">nexus mods ↗</a>
+                <a href="#top">top ↑</a>
+            </nav>
+        </div>
     </footer>
 
+    <script src="../assets/heat.js"></script>
     <script src="../script.js"></script>
-    <script>
-        // Show a screenshot at the top of a card as soon as one exists in img/.
-        // Drop e.g. img/luna.png (or .jpg / .webp) and it appears — no markup changes needed.
-        const shots = {
-            'lunaengineio': ['Luna Engine IO Tools in Blender'],
-            'suitdamagepatcher': ['Custom Suit Damage Patcher'],
-            'atmosphereslots': ['Vanilla night versus a custom atmosphere',
-                'Realistic Night, one of my own atmospheres, running on a custom slot'],
-            'dat1gui': ['The DAT1-GUI start screen']
-        };
-        const exts = ['png', 'jpg', 'jpeg', 'webp'];
-
-        Object.entries(shots).forEach(([id, [alt, caption]]) => {
-            const content = document.querySelector('#' + id + ' .card-content');
-            if (!content) return;
-
-            (function tryExt(i) {
-                if (i >= exts.length) return;
-                const probe = new Image();
-                probe.onload = () => {
-                    const frame = document.createElement('figure');
-                    frame.className = 'shot';
-                    // never upscale past the source resolution
-                    frame.style.maxWidth = probe.naturalWidth + 'px';
-                    // on wide screens the card is a two-column grid and the
-                    // figure has to span however many rows the text needs
-                    frame.style.gridRow = '1 / span ' + (content.children.length + 1);
-                    probe.alt = alt;
-                    frame.appendChild(probe);
-                    if (caption) {
-                        const cap = document.createElement('figcaption');
-                        cap.textContent = caption;
-                        frame.appendChild(cap);
-                    }
-                    content.prepend(frame);
-                };
-                probe.onerror = () => tryExt(i + 1);
-                probe.src = 'img/' + id + '.' + exts[i];
-            })(0);
-        });
-
-        // Inserting a screenshot pushes the page down, which would leave a
-        // visitor who arrived on #someslug looking at the wrong card.
-        let realign;
-        function keepHashInView() {
-            clearTimeout(realign);
-            realign = setTimeout(() => {
-                if (!location.hash) return;
-                const target = document.querySelector(location.hash);
-                if (target) target.scrollIntoView();
-            }, 60);
-        }
-        new MutationObserver(keepHashInView).observe(document.querySelector('#tools'),
-            { childList: true, subtree: true });
-    </script>
 </body>
 
 </html>

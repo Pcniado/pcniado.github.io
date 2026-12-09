@@ -4,75 +4,147 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Archive Gallery | Pcniado</title>
-    <meta name="description" content="Image gallery from the Insomniac playtest archive.">
-    <meta property="og:title" content="Archive Gallery | Pcniado">
+    <title>archive — pcniado</title>
+    <meta name="description" content="Image gallery from the Insomniac playtest archive: 352 unique images from 63 survey exports, deduplicated and searchable.">
+    <meta property="og:title" content="archive — pcniado">
     <meta property="og:description" content="Image gallery from the Insomniac playtest archive.">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://pcniado.github.io/insomniac/gallery.html">
-    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
-    <link rel="stylesheet"
-        href="https://cdnjs.cloudflare.com/ajax/libs/hack-font/3.3.0/web/hack.min.css">
+    <meta name="theme-color" content="#0b0a0e">
+    <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+    <link rel="preload" href="../assets/fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="../assets/fonts/ibm-plex-mono-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="../style.css">
 </head>
 
-<body>
-    <canvas id="particle-canvas"></canvas>
+<body data-base="../">
+    <a class="skip" href="#archive">skip to the images</a>
 
-    <nav class="top-nav">
-        <div class="logo">Pcniado</div>
-        <div class="links">
-            <a href="../index.html#hero">Home</a>
-            <a href="../index.html#projects">Projects</a>
-            <a href="../index.html#writeups">Write-ups</a>
-            <a href="index.html">Insomniac</a>
-            <a href="gallery.html" aria-current="page">Gallery</a>
+    <!-- the thermal look for thumbnails: soften the 1-bit dither into tones, then map them through the palette -->
+    <svg width="0" height="0" style="position: absolute" aria-hidden="true" focusable="false">
+        <filter id="thermal" color-interpolation-filters="sRGB">
+            <feGaussianBlur stdDeviation="1"/>
+            <feColorMatrix type="matrix" values="0.299 0.587 0.114 0 0  0.299 0.587 0.114 0 0  0.299 0.587 0.114 0 0  0 0 0 1 0"/>
+            <feComponentTransfer>
+                <feFuncR type="table" tableValues=".027 .056 .084 .112 .174 .244 .315 .400 .506 .613 .713 .790 .868 .923 .945 .968 .980 .987 .993 .996 1"/>
+                <feFuncG type="table" tableValues=".020 .028 .037 .045 .061 .078 .096 .111 .125 .138 .158 .201 .245 .310 .408 .506 .618 .739 .849 .917 .984"/>
+                <feFuncB type="table" tableValues=".059 .141 .223 .305 .375 .442 .509 .540 .518 .496 .457 .347 .238 .164 .141 .119 .172 .275 .408 .663 .918"/>
+            </feComponentTransfer>
+        </filter>
+    </svg>
+
+    <header class="nav">
+        <div class="wrap">
+            <a class="brand" href="../">pcniado</a>
+            <nav class="nav-links" aria-label="main">
+                <a href="../#work">work</a>
+                <a href="./">insomniac</a>
+                <a href="../#writeups" class="opt">write-ups</a>
+                <a href="gallery.html" aria-current="page">archive</a>
+            </nav>
         </div>
-    </nav>
+        <div class="progress"></div>
+    </header>
 
-    <main>
-        <section id="archive-gallery" class="section archive-gallery-section">
-            <h2 class="section-title">Archive Gallery</h2>
+    <main id="top">
+        <section class="hero wrap g" aria-labelledby="archive-h">
+            <h1 class="title" id="archive-h">archive</h1>
 
-            <div class="archive-controls" aria-label="Archive gallery filters">
-                <label>
-                    <span>Search</span>
+            <div class="about g">
+                <p class="lead">a bonus, not a project: images pulled out of 63 insomniac playtest survey exports.
+                    exact duplicates are stored once and keep every survey they appeared in.</p>
+            </div>
+        </section>
+
+        <section class="part wrap" id="by-game" aria-labelledby="chart-h">
+            <header class="part-head">
+                <h2 id="chart-h">by game</h2>
+            </header>
+            <figure class="fig chart">
+                <div class="frame screen wide" data-warm>
+                    <canvas class="heat" data-values="173,136,17,17,4,3,1,1" data-live role="img"
+                        aria-label="heat chart: one heat source per game, sized by how many archive images it has"></canvas>
+                </div>
+                <div class="cols" style="--n: 8" role="group" aria-label="filter by game">
+                    <button type="button" data-project="Sunset Overdrive / Iggy" aria-pressed="false"><span class="n">173</span><span class="nm">sunset overdrive / iggy</span></button>
+                    <button type="button" data-project="Marvel's Spider-Man / i20" aria-pressed="false"><span class="n">136</span><span class="nm">marvel's spider-man / i20</span></button>
+                    <button type="button" data-project="Miles Morales / i31" aria-pressed="false"><span class="n">17</span><span class="nm">miles morales / i31</span></button>
+                    <button type="button" data-project="Feral Rites" aria-pressed="false"><span class="n">17</span><span class="nm">feral rites</span></button>
+                    <button type="button" data-project="Ratchet &amp; Clank: FFA" aria-pressed="false"><span class="n">4</span><span class="nm">ratchet &amp; clank: ffa</span></button>
+                    <button type="button" data-project="Unknown prototype" aria-pressed="false"><span class="n">3</span><span class="nm">unknown prototype</span></button>
+                    <button type="button" data-project="Internal prototype / i15" aria-pressed="false"><span class="n">1</span><span class="nm">internal prototype / i15</span></button>
+                    <button type="button" data-project="Internal / event" aria-pressed="false"><span class="n">1</span><span class="nm">internal / event</span></button>
+                </div>
+            </figure>
+        </section>
+
+        <section class="part wrap" id="archive" aria-labelledby="images-h">
+            <header class="part-head">
+                <h2 id="images-h">images</h2>
+            </header>
+            <div class="controls" role="search" aria-label="filter the archive">
+                <label class="q">
+                    <span>search</span>
                     <input id="archive-search" type="search" placeholder="survey, project, filename…" autocomplete="off">
                 </label>
                 <label>
-                    <span>Project</span>
+                    <span>project</span>
                     <select id="archive-project">
-                        <option value="">All projects</option>
+                        <option value="">all projects</option>
                     </select>
                 </label>
-            </div>
-
-            <p id="archive-count" class="archive-count" aria-live="polite"></p>
-            <div id="archive-grid" class="archive-grid"></div>
-            <button id="archive-load-more" class="btn archive-load-more" type="button">Load more</button>
-        </section>
-
-        <div id="archive-lightbox" class="archive-lightbox" hidden role="dialog" aria-modal="true" aria-label="Archive image viewer">
-            <button class="archive-lightbox-close" type="button" aria-label="Close image viewer">×</button>
-            <button class="archive-lightbox-nav archive-lightbox-prev" type="button" aria-label="Previous image">‹</button>
-            <div class="archive-lightbox-panel">
-                <img class="archive-lightbox-image" alt="">
-                <div class="archive-lightbox-caption">
-                    <h3 class="archive-lightbox-title"></h3>
-                    <p class="archive-lightbox-meta"></p>
-                    <div class="archive-lightbox-sources"></div>
-                    <a class="archive-lightbox-open btn text-btn" href="#" target="_blank" rel="noopener">Open original</a>
+                <div class="seg" role="group" aria-label="thumbnail style">
+                    <button type="button" data-view="dither" aria-pressed="true">thermal</button>
+                    <button type="button" data-view="raw" aria-pressed="false">original</button>
                 </div>
             </div>
-            <button class="archive-lightbox-nav archive-lightbox-next" type="button" aria-label="Next image">›</button>
+
+            <p id="archive-count" class="count" aria-live="polite"></p>
+            <div id="archive-grid" class="thumbs"></div>
+
+            <nav class="pager" aria-label="pages">
+                <button type="button" class="btn ghost" id="archive-prev">← prev</button>
+                <span class="pos" id="archive-pos"></span>
+                <button type="button" class="btn ghost" id="archive-next">next →</button>
+            </nav>
+        </section>
+
+        <div id="archive-lightbox" class="lightbox" hidden role="dialog" aria-modal="true" aria-label="archive image viewer">
+            <button class="btn x" type="button" aria-label="close">close [esc]</button>
+            <button class="btn nav-btn prev" type="button" aria-label="previous image">←</button>
+            <div class="panel">
+                <img alt="">
+                <div class="meta">
+                    <div>
+                        <h3></h3>
+                        <p class="info"></p>
+                        <div class="sources"></div>
+                    </div>
+                    <a class="btn open" href="#" target="_blank" rel="noopener">original ↗</a>
+                </div>
+            </div>
+            <button class="btn nav-btn next" type="button" aria-label="next image">→</button>
         </div>
     </main>
 
-    <footer>
-        <p>&copy; 2024–2026 Pcniado. Built with <span style="color: var(--accent);">♥</span> in Poland.</p>
+    <footer class="foot">
+        <div class="wrap g">
+            <div class="code">
+                <svg class="barcode" viewBox="0 0 379.5 46" preserveAspectRatio="none" role="img" aria-label="barcode: github.com/Pcniado"><rect x="15.0" y="0" width="3.0" height="46"/><rect x="19.5" y="0" width="1.5" height="46"/><rect x="24.0" y="0" width="1.5" height="46"/><rect x="31.5" y="0" width="1.5" height="46"/><rect x="36.0" y="0" width="3.0" height="46"/><rect x="40.5" y="0" width="1.5" height="46"/><rect x="48.0" y="0" width="1.5" height="46"/><rect x="55.5" y="0" width="3.0" height="46"/><rect x="60.0" y="0" width="1.5" height="46"/><rect x="64.5" y="0" width="1.5" height="46"/><rect x="69.0" y="0" width="6.0" height="46"/><rect x="76.5" y="0" width="1.5" height="46"/><rect x="81.0" y="0" width="1.5" height="46"/><rect x="85.5" y="0" width="3.0" height="46"/><rect x="94.5" y="0" width="1.5" height="46"/><rect x="97.5" y="0" width="1.5" height="46"/><rect x="102.0" y="0" width="6.0" height="46"/><rect x="111.0" y="0" width="1.5" height="46"/><rect x="114.0" y="0" width="1.5" height="46"/><rect x="118.5" y="0" width="1.5" height="46"/><rect x="126.0" y="0" width="3.0" height="46"/><rect x="130.5" y="0" width="1.5" height="46"/><rect x="135.0" y="0" width="3.0" height="46"/><rect x="141.0" y="0" width="4.5" height="46"/><rect x="147.0" y="0" width="1.5" height="46"/><rect x="154.5" y="0" width="1.5" height="46"/><rect x="157.5" y="0" width="3.0" height="46"/><rect x="163.5" y="0" width="1.5" height="46"/><rect x="169.5" y="0" width="6.0" height="46"/><rect x="177.0" y="0" width="1.5" height="46"/><rect x="180.0" y="0" width="6.0" height="46"/><rect x="187.5" y="0" width="4.5" height="46"/><rect x="193.5" y="0" width="1.5" height="46"/><rect x="196.5" y="0" width="1.5" height="46"/><rect x="199.5" y="0" width="4.5" height="46"/><rect x="207.0" y="0" width="3.0" height="46"/><rect x="213.0" y="0" width="4.5" height="46"/><rect x="219.0" y="0" width="4.5" height="46"/><rect x="225.0" y="0" width="3.0" height="46"/><rect x="229.5" y="0" width="1.5" height="46"/><rect x="237.0" y="0" width="1.5" height="46"/><rect x="240.0" y="0" width="3.0" height="46"/><rect x="246.0" y="0" width="3.0" height="46"/><rect x="255.0" y="0" width="1.5" height="46"/><rect x="258.0" y="0" width="1.5" height="46"/><rect x="262.5" y="0" width="1.5" height="46"/><rect x="270.0" y="0" width="3.0" height="46"/><rect x="274.5" y="0" width="1.5" height="46"/><rect x="279.0" y="0" width="1.5" height="46"/><rect x="283.5" y="0" width="1.5" height="46"/><rect x="286.5" y="0" width="3.0" height="46"/><rect x="295.5" y="0" width="1.5" height="46"/><rect x="303.0" y="0" width="1.5" height="46"/><rect x="307.5" y="0" width="3.0" height="46"/><rect x="312.0" y="0" width="1.5" height="46"/><rect x="318.0" y="0" width="6.0" height="46"/><rect x="325.5" y="0" width="1.5" height="46"/><rect x="328.5" y="0" width="3.0" height="46"/><rect x="333.0" y="0" width="6.0" height="46"/><rect x="340.5" y="0" width="3.0" height="46"/><rect x="345.0" y="0" width="3.0" height="46"/><rect x="352.5" y="0" width="4.5" height="46"/><rect x="358.5" y="0" width="1.5" height="46"/><rect x="361.5" y="0" width="3.0" height="46"/></svg>
+            </div>
+            <div class="who">
+                <p>© 2024–2026 pcniado · made in poland</p>
+                <p class="mono faint">not affiliated with or endorsed by insomniac games.</p>
+            </div>
+            <nav aria-label="elsewhere">
+                <a href="https://github.com/Pcniado" target="_blank" rel="noopener">github ↗</a>
+                <a href="https://next.nexusmods.com/profile/Pcniado" target="_blank" rel="noopener">nexus mods ↗</a>
+                <a href="#top">top ↑</a>
+            </nav>
+        </div>
     </footer>
 
+    <script src="../assets/heat.js"></script>
     <script src="../script.js"></script>
     <script src="archive/gallery-data.js"></script>
     <script src="archive/gallery.js"></script>

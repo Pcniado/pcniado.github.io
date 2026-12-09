@@ -4,53 +4,71 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Article | Pcniado</title>
-    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
-    <link rel="stylesheet"
-        href="https://cdnjs.cloudflare.com/ajax/libs/hack-font/3.3.0/web/hack.min.css">
+    <title>write-up — pcniado</title>
+    <meta name="description" content="A write-up by Pcniado.">
+    <meta name="theme-color" content="#0b0a0e">
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="preload" href="assets/fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="assets/fonts/ibm-plex-mono-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
-    <div class="background-gradient"></div>
-    <canvas id="particle-canvas"></canvas>
+    <a class="skip" href="#article-body">skip to the text</a>
 
-    <nav class="top-nav">
-        <div class="logo">Pcniado</div>
-        <div class="links">
-            <a href="index.html#hero">Home</a>
-            <a href="index.html#projects">Projects</a>
-            <a href="index.html#writeups">Write-ups</a>
-            <a href="insomniac/">Insomniac</a>
-            <a href="insomniac/gallery.html">Gallery</a>
+    <header class="nav">
+        <div class="wrap">
+            <a class="brand" href="./">pcniado</a>
+            <nav class="nav-links" aria-label="main">
+                <a href="index.html#work">work</a>
+                <a href="insomniac/">insomniac</a>
+                <a href="index.html#writeups" aria-current="page">write-ups</a>
+                <a href="insomniac/gallery.html" class="opt">archive</a>
+            </nav>
         </div>
-    </nav>
+        <div class="progress"></div>
+    </header>
 
-    <main style="padding-top: 60px;">
-        <article class="article-content section">
-            <header class="article-header">
-                <div class="badge" id="article-category">Category</div>
-                <h1 id="article-title">Loading...</h1>
-                <div class="meta">
-                    <span id="article-date">Date</span> • <span id="article-readtime">Read Time</span>
+    <main id="top">
+        <article>
+            <header class="hero wrap">
+                <p class="meta"><span id="article-date"></span></p>
+                <h1 class="sr-only" id="article-title">loading…</h1>
+                <div class="frame screen tall" data-warm>
+                    <canvas class="heat" id="article-heat" data-seed="write-up" data-text="" data-fit="0.88"
+                        data-size="0.34" data-lines="3" data-res="3" data-live aria-hidden="true"></canvas>
+                    <div class="hud">
+                        <p id="article-desc"></p>
+                        <div class="go"><a class="btn ghost" href="index.html#writeups">← all write-ups</a></div>
+                    </div>
                 </div>
             </header>
 
-            <div class="article-body glass-panel" id="article-body">
-            </div>
-
-            <div class="article-footer">
-                <a href="index.html#writeups" class="btn secondary">&larr; Back to Write-ups</a>
+            <div class="part wrap article">
+                <div class="article-body prose" id="article-body"></div>
             </div>
         </article>
     </main>
 
-    <footer>
-        <p>&copy; 2024–2026 Pcniado. Built with <span style="color: var(--accent);">♥</span> in Poland.</p>
+    <footer class="foot">
+        <div class="wrap g">
+            <div class="code">
+                <svg class="barcode" viewBox="0 0 379.5 46" preserveAspectRatio="none" role="img" aria-label="barcode: github.com/Pcniado"><rect x="15.0" y="0" width="3.0" height="46"/><rect x="19.5" y="0" width="1.5" height="46"/><rect x="24.0" y="0" width="1.5" height="46"/><rect x="31.5" y="0" width="1.5" height="46"/><rect x="36.0" y="0" width="3.0" height="46"/><rect x="40.5" y="0" width="1.5" height="46"/><rect x="48.0" y="0" width="1.5" height="46"/><rect x="55.5" y="0" width="3.0" height="46"/><rect x="60.0" y="0" width="1.5" height="46"/><rect x="64.5" y="0" width="1.5" height="46"/><rect x="69.0" y="0" width="6.0" height="46"/><rect x="76.5" y="0" width="1.5" height="46"/><rect x="81.0" y="0" width="1.5" height="46"/><rect x="85.5" y="0" width="3.0" height="46"/><rect x="94.5" y="0" width="1.5" height="46"/><rect x="97.5" y="0" width="1.5" height="46"/><rect x="102.0" y="0" width="6.0" height="46"/><rect x="111.0" y="0" width="1.5" height="46"/><rect x="114.0" y="0" width="1.5" height="46"/><rect x="118.5" y="0" width="1.5" height="46"/><rect x="126.0" y="0" width="3.0" height="46"/><rect x="130.5" y="0" width="1.5" height="46"/><rect x="135.0" y="0" width="3.0" height="46"/><rect x="141.0" y="0" width="4.5" height="46"/><rect x="147.0" y="0" width="1.5" height="46"/><rect x="154.5" y="0" width="1.5" height="46"/><rect x="157.5" y="0" width="3.0" height="46"/><rect x="163.5" y="0" width="1.5" height="46"/><rect x="169.5" y="0" width="6.0" height="46"/><rect x="177.0" y="0" width="1.5" height="46"/><rect x="180.0" y="0" width="6.0" height="46"/><rect x="187.5" y="0" width="4.5" height="46"/><rect x="193.5" y="0" width="1.5" height="46"/><rect x="196.5" y="0" width="1.5" height="46"/><rect x="199.5" y="0" width="4.5" height="46"/><rect x="207.0" y="0" width="3.0" height="46"/><rect x="213.0" y="0" width="4.5" height="46"/><rect x="219.0" y="0" width="4.5" height="46"/><rect x="225.0" y="0" width="3.0" height="46"/><rect x="229.5" y="0" width="1.5" height="46"/><rect x="237.0" y="0" width="1.5" height="46"/><rect x="240.0" y="0" width="3.0" height="46"/><rect x="246.0" y="0" width="3.0" height="46"/><rect x="255.0" y="0" width="1.5" height="46"/><rect x="258.0" y="0" width="1.5" height="46"/><rect x="262.5" y="0" width="1.5" height="46"/><rect x="270.0" y="0" width="3.0" height="46"/><rect x="274.5" y="0" width="1.5" height="46"/><rect x="279.0" y="0" width="1.5" height="46"/><rect x="283.5" y="0" width="1.5" height="46"/><rect x="286.5" y="0" width="3.0" height="46"/><rect x="295.5" y="0" width="1.5" height="46"/><rect x="303.0" y="0" width="1.5" height="46"/><rect x="307.5" y="0" width="3.0" height="46"/><rect x="312.0" y="0" width="1.5" height="46"/><rect x="318.0" y="0" width="6.0" height="46"/><rect x="325.5" y="0" width="1.5" height="46"/><rect x="328.5" y="0" width="3.0" height="46"/><rect x="333.0" y="0" width="6.0" height="46"/><rect x="340.5" y="0" width="3.0" height="46"/><rect x="345.0" y="0" width="3.0" height="46"/><rect x="352.5" y="0" width="4.5" height="46"/><rect x="358.5" y="0" width="1.5" height="46"/><rect x="361.5" y="0" width="3.0" height="46"/></svg>
+            </div>
+            <div class="who">
+                <p>© 2024–2026 pcniado · made in poland</p>
+                <p class="mono faint">not affiliated with or endorsed by insomniac games.</p>
+            </div>
+            <nav aria-label="elsewhere">
+                <a href="https://github.com/Pcniado" target="_blank" rel="noopener">github ↗</a>
+                <a href="https://next.nexusmods.com/profile/Pcniado" target="_blank" rel="noopener">nexus mods ↗</a>
+                <a href="#top">top ↑</a>
+            </nav>
+        </div>
     </footer>
 
     <script src="data.js"></script>
+    <script src="assets/heat.js"></script>
     <script src="script.js"></script>
 </body>
 

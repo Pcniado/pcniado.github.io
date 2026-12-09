@@ -1,165 +1,206 @@
 (() => {
     const all = Array.isArray(window.INSOMNIAC_ARCHIVE_IMAGES) ? window.INSOMNIAC_ARCHIVE_IMAGES : [];
-    const grid = document.getElementById('archive-grid');
-    const search = document.getElementById('archive-search');
-    const filter = document.getElementById('archive-project');
-    const count = document.getElementById('archive-count');
-    const more = document.getElementById('archive-load-more');
-    const modal = document.getElementById('archive-lightbox');
-    if (!grid || !search || !filter || !count || !more || !modal) return;
+    const $ = s => document.querySelector(s);
+    const grid = $('#archive-grid');
+    const search = $('#archive-search');
+    const filter = $('#archive-project');
+    const count = $('#archive-count');
+    const prev = $('#archive-prev');
+    const next = $('#archive-next');
+    const pos = $('#archive-pos');
+    const modal = $('#archive-lightbox');
+    if (!grid || !search || !filter || !modal) return;
 
-    const modalImg = modal.querySelector('.archive-lightbox-image');
-    const modalTitle = modal.querySelector('.archive-lightbox-title');
-    const modalMeta = modal.querySelector('.archive-lightbox-meta');
-    const modalSources = modal.querySelector('.archive-lightbox-sources');
-    const modalOpen = modal.querySelector('.archive-lightbox-open');
-    const closeBtn = modal.querySelector('.archive-lightbox-close');
-    const prevBtn = modal.querySelector('.archive-lightbox-prev');
-    const nextBtn = modal.querySelector('.archive-lightbox-next');
+    const mImg = modal.querySelector('.panel img');
+    const mTitle = modal.querySelector('.meta h3');
+    const mInfo = modal.querySelector('.meta .info');
+    const mSources = modal.querySelector('.meta .sources');
+    const mOpen = modal.querySelector('.meta .open');
 
-    const PAGE_SIZE = 48;
-    let visibleLimit = PAGE_SIZE;
+    const PER_PAGE = 24;
+    let page = 0;
     let filtered = all.slice();
-    let activeIndex = -1;
+    let active = -1;
+    let lastFocus = null;
+    let view = 'dither';
+    try { view = localStorage.getItem('archive-view') || 'dither'; } catch { /* private mode */ }
 
-    const projects = [...new Set(all.map(x => x.project))].sort((a, b) => a.localeCompare(b));
-    projects.forEach(project => {
-        const option = document.createElement('option');
-        option.value = project;
-        option.textContent = project;
-        filter.appendChild(option);
+    [...new Set(all.map(x => x.project))].sort((a, b) => a.localeCompare(b)).forEach(p => {
+        const o = document.createElement('option');
+        o.value = p;
+        o.textContent = p.toLowerCase();
+        filter.appendChild(o);
     });
 
-    const bytes = value => {
-        if (!Number.isFinite(value)) return '';
-        if (value >= 1024 * 1024) return (value / (1024 * 1024)).toFixed(1) + ' MB';
-        return Math.round(value / 1024) + ' KB';
-    };
+    // the heat chart's columns double as a filter
+    const columns = [...document.querySelectorAll('[data-project]')];
+    const syncColumns = () => columns.forEach(b => b.setAttribute('aria-pressed', String(!!filter.value && b.dataset.project === filter.value)));
+    columns.forEach(b => b.addEventListener('click', () => {
+        filter.value = filter.value === b.dataset.project ? '' : b.dataset.project;
+        apply();
+    }));
 
-    const cleanSurvey = name => name.replace(/\.htm$/i, '');
+    // ?project=… from the home page chart
+    const wanted = new URLSearchParams(location.search).get('project');
+    if (wanted && [...filter.options].some(o => o.value === wanted)) filter.value = wanted;
 
-    function cardFor(item, index) {
-        const figure = document.createElement('figure');
-        figure.className = 'archive-card';
-        figure.tabIndex = 0;
-        figure.setAttribute('role', 'button');
-        figure.setAttribute('aria-label', `Open archive image from ${cleanSurvey(item.source)}`);
+    const bytes = v => !Number.isFinite(v) ? '' : v >= 1048576 ? (v / 1048576).toFixed(1) + ' mb' : Math.round(v / 1024) + ' kb';
+    const survey = n => n.replace(/\.htm$/i, '');
+    const thumb = item => item.file.replace(/^archive\/img\/(\d+)\.\w+$/, 'archive/thumb/$1.png');
+    const name = item => item.file.split('/').pop();
 
+    function card(item, index) {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'thumb';
+        b.setAttribute('aria-label', `open ${name(item)} from ${survey(item.source)}`);
+
+        const pic = document.createElement('span');
+        // thumbnails are white ink on transparent: the filter runs on the whole tile
+        pic.className = view === 'dither' ? 'pic thermal' : 'pic';
         const img = document.createElement('img');
-        img.src = item.file;
-        img.alt = `${item.project} archive image from ${cleanSurvey(item.source)}`;
+        img.alt = '';
         img.loading = 'lazy';
         img.decoding = 'async';
+        if (view === 'dither') {
+            img.src = thumb(item);
+            img.className = 'dither';
+        } else {
+            img.src = item.file;
+        }
+        pic.appendChild(img);
 
-        const caption = document.createElement('figcaption');
-        const project = document.createElement('span');
-        project.className = 'archive-card-project';
-        project.textContent = item.project;
-        const source = document.createElement('strong');
-        source.textContent = cleanSurvey(item.source);
-        const detail = document.createElement('span');
-        detail.className = 'archive-card-detail';
-        const reuse = item.occurrences > 1 ? ` · ${item.occurrences} archive occurrences` : '';
-        detail.textContent = `${item.width || '?'}×${item.height || '?'} · ${bytes(item.bytes)}${reuse}`;
-        caption.append(project, source, detail);
-        figure.append(img, caption);
+        const cap = document.createElement('span');
+        cap.className = 'cap';
+        cap.innerHTML = '<span class="src"></span><span class="no"></span>';
+        cap.querySelector('.src').textContent = name(item);
+        cap.querySelector('.no').textContent = String(item.id).padStart(3, '0');
 
-        const open = () => openLightbox(index);
-        figure.addEventListener('click', open);
-        figure.addEventListener('keydown', e => {
-            if (e.key === 'Enter' || e.key === ' ') {
-                e.preventDefault();
-                open();
-            }
-        });
-        return figure;
+        const proj = document.createElement('span');
+        proj.className = 'pj';
+        proj.textContent = item.project.toLowerCase();
+
+        b.append(pic, cap, proj);
+        b.addEventListener('click', () => open(index));
+        return b;
     }
 
     function render() {
-        grid.replaceChildren();
-        const shown = filtered.slice(0, visibleLimit);
+        const pages = Math.max(1, Math.ceil(filtered.length / PER_PAGE));
+        page = Math.min(page, pages - 1);
+        const start = page * PER_PAGE;
+        const shown = filtered.slice(start, start + PER_PAGE);
+
         const frag = document.createDocumentFragment();
-        shown.forEach((item, index) => frag.appendChild(cardFor(item, index)));
-        grid.appendChild(frag);
-        count.textContent = `${shown.length} / ${filtered.length} images shown · ${all.length} unique archive images total`;
-        more.hidden = shown.length >= filtered.length;
-        more.textContent = `Load ${Math.min(PAGE_SIZE, filtered.length - shown.length)} more`;
+        shown.forEach((item, i) => frag.appendChild(card(item, start + i)));
+        grid.replaceChildren(frag);
+
         if (!shown.length) {
-            const empty = document.createElement('p');
-            empty.className = 'archive-empty';
-            empty.textContent = '> No archive images match that filter.';
-            grid.appendChild(empty);
+            const p = document.createElement('p');
+            p.className = 'empty';
+            p.textContent = 'nothing matches that.';
+            grid.appendChild(p);
         }
+
+        count.textContent = filtered.length === all.length
+            ? `${all.length} images`
+            : `${filtered.length} of ${all.length} images`;
+        pos.textContent = `page ${page + 1} / ${pages}`;
+        prev.disabled = page === 0;
+        next.disabled = page >= pages - 1;
     }
 
-    function applyFilters() {
+    function apply() {
         const q = search.value.trim().toLowerCase();
-        const project = filter.value;
+        const p = filter.value;
         filtered = all.filter(item => {
-            if (project && item.project !== project) return false;
+            if (p && item.project !== p) return false;
             if (!q) return true;
-            const haystack = [item.project, item.source, item.original, ...(item.sources || [])].join(' ').toLowerCase();
-            return haystack.includes(q);
+            return [item.project, item.source, item.original, item.file, ...(item.sources || [])].join(' ').toLowerCase().includes(q);
         });
-        visibleLimit = PAGE_SIZE;
+        page = 0;
+        syncColumns();
         render();
     }
 
-    function openLightbox(index) {
-        activeIndex = index;
-        const item = filtered[activeIndex];
+    function go(delta) {
+        page += delta;
+        render();
+        grid.closest('section').scrollIntoView({ block: 'start' });
+    }
+
+    function open(index) {
+        const item = filtered[index];
         if (!item) return;
-        modalImg.src = item.file;
-        modalImg.alt = `${item.project} archive image from ${cleanSurvey(item.source)}`;
-        modalTitle.textContent = cleanSurvey(item.source);
-        modalMeta.textContent = `${item.project} · ${item.width || '?'}×${item.height || '?'} · ${bytes(item.bytes)} · image ${activeIndex + 1} of ${filtered.length}`;
-        modalSources.replaceChildren();
+        if (modal.hidden) lastFocus = document.activeElement;
+        active = index;
+        mImg.src = item.file;
+        mImg.alt = `${item.project} archive image from ${survey(item.source)}`;
+        mTitle.textContent = survey(item.source);
+        mInfo.textContent = `${item.project.toLowerCase()} · ${name(item)} · ${item.width || '?'}×${item.height || '?'} · ${bytes(item.bytes)} · ${index + 1} of ${filtered.length}`;
+        mSources.replaceChildren();
         const label = document.createElement('span');
-        label.textContent = item.sources.length > 1 ? 'Found in:' : 'Source:';
-        modalSources.appendChild(label);
-        const list = document.createElement('ul');
-        item.sources.forEach(src => {
+        label.textContent = item.sources.length > 1 ? `found in ${item.sources.length} surveys:` : 'source:';
+        const ul = document.createElement('ul');
+        item.sources.forEach(s => {
             const li = document.createElement('li');
-            li.textContent = src;
-            list.appendChild(li);
+            li.textContent = s;
+            ul.appendChild(li);
         });
-        modalSources.appendChild(list);
-        modalOpen.href = item.file;
+        mSources.append(label, ul);
+        mOpen.href = item.file;
         modal.hidden = false;
-        document.body.classList.add('archive-lightbox-open-body');
-        closeBtn.focus();
+        document.body.classList.add('locked');
+        modal.querySelector('.x').focus();
     }
 
-    function closeLightbox() {
+    function close() {
         modal.hidden = true;
-        modalImg.removeAttribute('src');
-        document.body.classList.remove('archive-lightbox-open-body');
+        mImg.removeAttribute('src');
+        document.body.classList.remove('locked');
+        // land back on the page the image is on
+        const p = Math.floor(active / PER_PAGE);
+        if (p !== page) { page = p; render(); }
+        const target = grid.children[active - page * PER_PAGE];
+        (target || lastFocus)?.focus?.();
     }
 
-    function step(delta) {
+    function step(d) {
         if (!filtered.length) return;
-        activeIndex = (activeIndex + delta + filtered.length) % filtered.length;
-        openLightbox(activeIndex);
+        open((active + d + filtered.length) % filtered.length);
     }
 
-    search.addEventListener('input', applyFilters);
-    filter.addEventListener('change', applyFilters);
-    more.addEventListener('click', () => {
-        visibleLimit += PAGE_SIZE;
-        render();
+    document.querySelectorAll('.seg [data-view]').forEach(b => {
+        b.setAttribute('aria-pressed', String(b.dataset.view === view));
+        b.addEventListener('click', () => {
+            view = b.dataset.view;
+            try { localStorage.setItem('archive-view', view); } catch { /* ignore */ }
+            document.querySelectorAll('.seg [data-view]').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+            render();
+        });
     });
-    closeBtn.addEventListener('click', closeLightbox);
-    prevBtn.addEventListener('click', () => step(-1));
-    nextBtn.addEventListener('click', () => step(1));
-    modal.addEventListener('click', e => {
-        if (e.target === modal) closeLightbox();
-    });
+
+    search.addEventListener('input', apply);
+    filter.addEventListener('change', apply);
+    prev.addEventListener('click', () => go(-1));
+    next.addEventListener('click', () => go(1));
+    modal.querySelector('.x').addEventListener('click', close);
+    modal.querySelector('.prev').addEventListener('click', () => step(-1));
+    modal.querySelector('.next').addEventListener('click', () => step(1));
+    modal.addEventListener('click', e => { if (e.target === modal) close(); });
     document.addEventListener('keydown', e => {
         if (modal.hidden) return;
-        if (e.key === 'Escape') closeLightbox();
+        if (e.key === 'Escape') close();
         else if (e.key === 'ArrowLeft') step(-1);
         else if (e.key === 'ArrowRight') step(1);
+        else if (e.key === 'Tab') {
+            // keep focus inside the viewer
+            const f = [...modal.querySelectorAll('button, a[href]')];
+            const i = f.indexOf(document.activeElement);
+            if (e.shiftKey && i <= 0) { e.preventDefault(); f[f.length - 1].focus(); }
+            else if (!e.shiftKey && i === f.length - 1) { e.preventDefault(); f[0].focus(); }
+        }
     });
 
-    render();
+    apply();
 })();
