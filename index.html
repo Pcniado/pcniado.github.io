@@ -43,15 +43,9 @@
                         aria-label="a thermal image of the word pcniado, glowing hot on a dark field"></canvas>
                     <span class="spot" aria-hidden="true"><i></i><b></b></span>
                 </div>
-                <figcaption class="cap">
-                    <b>fig. 1</b>
-                    <span class="sp"></span>
-                    <span class="legend">cold <span class="heat-scale"></span> hot</span>
-                </figcaption>
             </figure>
 
             <div class="about g">
-                <p class="lab mono">about</p>
                 <p class="lead">my name is pcniado, i love learning and sharing knowledge. mostly that means taking
                     insomniac's pc games apart and writing the tools that get things in and out of them.</p>
                 <div class="btns">
@@ -64,7 +58,6 @@
         <section class="part wrap" id="work" data-share aria-labelledby="work-h">
             <header class="part-head">
                 <h2 id="work-h">work</h2>
-                <p>four tools for insomniac's pc games</p>
             </header>
 
             <div class="show" data-show>
@@ -75,10 +68,7 @@
                         aria-hidden="true"></canvas>
 
                     <div class="hud" id="p-luna" role="tabpanel" aria-labelledby="t-luna">
-                        <div class="about-p">
-                            <p class="kind"><b>01 / 04</b> blender add-on · python · open source</p>
-                            <h3 class="sr-only">luna engine io tools</h3>
-                        </div>
+                        <h3 class="sr-only">luna engine io tools</h3>
                         <div class="go">
                             <a class="btn" href="https://www.nexusmods.com/marvelsspiderman2/mods/1925" target="_blank" rel="noopener">download ↗</a>
                             <a class="link" href="https://github.com/Pcniado/luna_engine_io_tools" target="_blank" rel="noopener">source ↗</a>
@@ -86,20 +76,14 @@
                         </div>
                     </div>
                     <div class="hud" id="p-suit" role="tabpanel" aria-labelledby="t-suit" hidden>
-                        <div class="about-p">
-                            <p class="kind"><b>02 / 04</b> drag &amp; drop exe · windows · nexus</p>
-                            <h3 class="sr-only">custom suit damage patcher</h3>
-                        </div>
+                        <h3 class="sr-only">custom suit damage patcher</h3>
                         <div class="go">
                             <a class="btn" href="https://www.nexusmods.com/marvelsspiderman2/mods/2196" target="_blank" rel="noopener">download ↗</a>
                             <a class="link" href="insomniac/#suitdamagepatcher">notes →</a>
                         </div>
                     </div>
                     <div class="hud" id="p-atmo" role="tabpanel" aria-labelledby="t-atmo" hidden>
-                        <div class="about-p">
-                            <p class="kind"><b>03 / 04</b> sdk + core mod + converter · nexus</p>
-                            <h3 class="sr-only">atmosphere slots</h3>
-                        </div>
+                        <h3 class="sr-only">atmosphere slots</h3>
                         <div class="go">
                             <a class="btn" href="https://www.nexusmods.com/marvelsspiderman2/mods/2302" target="_blank" rel="noopener">core ↗</a>
                             <a class="link" href="https://www.nexusmods.com/marvelsspiderman2/mods/2300" target="_blank" rel="noopener">sdk ↗</a>
@@ -107,10 +91,7 @@
                         </div>
                     </div>
                     <div class="hud" id="p-dat1" role="tabpanel" aria-labelledby="t-dat1" hidden>
-                        <div class="about-p">
-                            <p class="kind"><b>04 / 04</b> archive browser · c# / .net · open source</p>
-                            <h3 class="sr-only">dat1-gui</h3>
-                        </div>
+                        <h3 class="sr-only">dat1-gui</h3>
                         <div class="go">
                             <a class="btn" href="https://github.com/Pcniado/DAT1-GUI/releases" target="_blank" rel="noopener">download ↗</a>
                             <a class="link" href="https://github.com/Pcniado/DAT1-GUI" target="_blank" rel="noopener">source ↗</a>
@@ -120,14 +101,14 @@
                 </div>
 
                 <div class="tabs" role="tablist" aria-label="projects">
-                    <button type="button" role="tab" id="t-luna" aria-describedby="s-luna" aria-controls="p-luna" aria-selected="true" data-name="luna engine io tools" data-hash="luna-engine-io-tools"><span class="no">01</span><span class="t"><b>luna engine io tools</b><small id="s-luna" aria-hidden="true">models and animations out of insomniac's games and back in, without leaving blender.</small></span></button>
-                    <button type="button" role="tab" id="t-suit" aria-describedby="s-suit" aria-controls="p-suit" aria-selected="false" tabindex="-1" data-name="custom suit damage patcher" data-hash="suit-damage-patcher"><span class="no">02</span><span class="t"><b>custom suit damage patcher</b><small id="s-suit" aria-hidden="true">drop a custom .suit on the exe and battle damage shows up where it should. x-ray works too.</small></span></button>
-                    <button type="button" role="tab" id="t-atmo" aria-describedby="s-atmo" aria-controls="p-atmo" aria-selected="false" tabindex="-1" data-name="atmosphere slots" data-hash="atmosphere-slots"><span class="no">03</span><span class="t"><b>atmosphere slots</b><small id="s-atmo" aria-hidden="true">custom atmospheres get a slot of their own instead of overwriting a stock weather state.</small></span></button>
-                    <button type="button" role="tab" id="t-dat1" aria-describedby="s-dat1" aria-controls="p-dat1" aria-selected="false" tabindex="-1" data-name="dat1-gui" data-hash="dat1-gui"><span class="no">04</span><span class="t"><b>dat1-gui</b><small id="s-dat1" aria-hidden="true">the asset archives behind the pc ports in one window: textures, configs, audio, python.</small></span></button>
+                    <button type="button" role="tab" id="t-luna" aria-describedby="s-luna" aria-controls="p-luna" aria-selected="true" data-name="luna engine io tools" data-hash="luna-engine-io-tools"><span class="t"><b>luna engine io tools</b><small id="s-luna" aria-hidden="true">models and animations out of insomniac's games and back in, without leaving blender.</small></span></button>
+                    <button type="button" role="tab" id="t-suit" aria-describedby="s-suit" aria-controls="p-suit" aria-selected="false" tabindex="-1" data-name="custom suit damage patcher" data-hash="suit-damage-patcher"><span class="t"><b>custom suit damage patcher</b><small id="s-suit" aria-hidden="true">drop a custom .suit on the exe and battle damage shows up where it should.</small></span></button>
+                    <button type="button" role="tab" id="t-atmo" aria-describedby="s-atmo" aria-controls="p-atmo" aria-selected="false" tabindex="-1" data-name="atmosphere slots" data-hash="atmosphere-slots"><span class="t"><b>atmosphere slots</b><small id="s-atmo" aria-hidden="true">custom atmospheres get a slot of their own instead of overwriting a stock weather state.</small></span></button>
+                    <button type="button" role="tab" id="t-dat1" aria-describedby="s-dat1" aria-controls="p-dat1" aria-selected="false" tabindex="-1" data-name="dat1-gui" data-hash="dat1-gui"><span class="t"><b>dat1-gui</b><small id="s-dat1" aria-hidden="true">the asset archives behind the pc ports in one window: textures, configs, audio, python.</small></span></button>
                 </div>
             </div>
 
-            <p class="also-line"><span class="mono dim">also</span>
+            <p class="also-line">
                 <a href="https://github.com/Pcniado/IGHASHES" target="_blank" rel="noopener">ighashes ↗</a>
                 <span class="dim">hash lists that turn archive ids back into file names.</span>
                 <a class="link" href="insomniac/">all install notes →</a></p>
@@ -136,7 +117,6 @@
         <section class="part wrap" id="writeups" data-share aria-labelledby="writeups-h">
             <header class="part-head">
                 <h2 id="writeups-h">write-ups</h2>
-                <p>security</p>
             </header>
             <ol class="list" id="writeup-rows"></ol>
         </section>
@@ -144,7 +124,6 @@
         <section class="part wrap" id="archive" data-share aria-labelledby="archive-h">
             <header class="part-head">
                 <h2 id="archive-h">archive</h2>
-                <p>a bonus</p>
             </header>
 
             <figure class="fig chart">
@@ -153,7 +132,6 @@
                         aria-label="heat chart: one heat source per game, sized by how many archive images it has"></canvas>
                     <div class="hud">
                         <div class="about-p">
-                            <p class="kind"><b>fig. 2</b> images per game · area ∝ count</p>
                             <p>352 images pulled out of 63 insomniac playtest survey exports, deduplicated and
                                 searchable. mostly sunset overdrive and spider-man.</p>
                         </div>
@@ -179,7 +157,6 @@
         <div class="wrap g">
             <div class="code">
                 <svg class="barcode" viewBox="0 0 379.5 46" preserveAspectRatio="none" role="img" aria-label="barcode: github.com/Pcniado"><rect x="15.0" y="0" width="3.0" height="46"/><rect x="19.5" y="0" width="1.5" height="46"/><rect x="24.0" y="0" width="1.5" height="46"/><rect x="31.5" y="0" width="1.5" height="46"/><rect x="36.0" y="0" width="3.0" height="46"/><rect x="40.5" y="0" width="1.5" height="46"/><rect x="48.0" y="0" width="1.5" height="46"/><rect x="55.5" y="0" width="3.0" height="46"/><rect x="60.0" y="0" width="1.5" height="46"/><rect x="64.5" y="0" width="1.5" height="46"/><rect x="69.0" y="0" width="6.0" height="46"/><rect x="76.5" y="0" width="1.5" height="46"/><rect x="81.0" y="0" width="1.5" height="46"/><rect x="85.5" y="0" width="3.0" height="46"/><rect x="94.5" y="0" width="1.5" height="46"/><rect x="97.5" y="0" width="1.5" height="46"/><rect x="102.0" y="0" width="6.0" height="46"/><rect x="111.0" y="0" width="1.5" height="46"/><rect x="114.0" y="0" width="1.5" height="46"/><rect x="118.5" y="0" width="1.5" height="46"/><rect x="126.0" y="0" width="3.0" height="46"/><rect x="130.5" y="0" width="1.5" height="46"/><rect x="135.0" y="0" width="3.0" height="46"/><rect x="141.0" y="0" width="4.5" height="46"/><rect x="147.0" y="0" width="1.5" height="46"/><rect x="154.5" y="0" width="1.5" height="46"/><rect x="157.5" y="0" width="3.0" height="46"/><rect x="163.5" y="0" width="1.5" height="46"/><rect x="169.5" y="0" width="6.0" height="46"/><rect x="177.0" y="0" width="1.5" height="46"/><rect x="180.0" y="0" width="6.0" height="46"/><rect x="187.5" y="0" width="4.5" height="46"/><rect x="193.5" y="0" width="1.5" height="46"/><rect x="196.5" y="0" width="1.5" height="46"/><rect x="199.5" y="0" width="4.5" height="46"/><rect x="207.0" y="0" width="3.0" height="46"/><rect x="213.0" y="0" width="4.5" height="46"/><rect x="219.0" y="0" width="4.5" height="46"/><rect x="225.0" y="0" width="3.0" height="46"/><rect x="229.5" y="0" width="1.5" height="46"/><rect x="237.0" y="0" width="1.5" height="46"/><rect x="240.0" y="0" width="3.0" height="46"/><rect x="246.0" y="0" width="3.0" height="46"/><rect x="255.0" y="0" width="1.5" height="46"/><rect x="258.0" y="0" width="1.5" height="46"/><rect x="262.5" y="0" width="1.5" height="46"/><rect x="270.0" y="0" width="3.0" height="46"/><rect x="274.5" y="0" width="1.5" height="46"/><rect x="279.0" y="0" width="1.5" height="46"/><rect x="283.5" y="0" width="1.5" height="46"/><rect x="286.5" y="0" width="3.0" height="46"/><rect x="295.5" y="0" width="1.5" height="46"/><rect x="303.0" y="0" width="1.5" height="46"/><rect x="307.5" y="0" width="3.0" height="46"/><rect x="312.0" y="0" width="1.5" height="46"/><rect x="318.0" y="0" width="6.0" height="46"/><rect x="325.5" y="0" width="1.5" height="46"/><rect x="328.5" y="0" width="3.0" height="46"/><rect x="333.0" y="0" width="6.0" height="46"/><rect x="340.5" y="0" width="3.0" height="46"/><rect x="345.0" y="0" width="3.0" height="46"/><rect x="352.5" y="0" width="4.5" height="46"/><rect x="358.5" y="0" width="1.5" height="46"/><rect x="361.5" y="0" width="3.0" height="46"/></svg>
-                <p class="cap"><span>code 128: github.com/Pcniado</span></p>
             </div>
             <div class="who">
                 <p>© 2024–2026 pcniado · made in poland</p>
