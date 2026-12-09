@@ -291,11 +291,34 @@ h3 a:hover { text-decoration: underline; text-decoration-thickness: var(--rule);
 }
 .btn.ghost:hover { color: var(--ink); }
 
+/* the "opens elsewhere" arrow, drawn so it never falls back to an emoji font (ios does that to ↗) */
+.ext {
+    display: inline-block;
+    width: 0.62em;
+    height: 0.62em;
+    margin-left: 0.34em;
+    vertical-align: 0.02em;
+    background: currentColor;
+    -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2 10 10 2M3.6 2H10v6.4' fill='none' stroke='%23000' stroke-width='2.1'/%3E%3C/svg%3E") center / contain no-repeat;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2 10 10 2M3.6 2H10v6.4' fill='none' stroke='%23000' stroke-width='2.1'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+.link .ext, .foot nav .ext { width: 0.7em; height: 0.7em; margin-left: 0.3em; }
+.go > .ext:only-child { margin-left: 0; }
+.btn .ext { width: 0.66em; height: 0.66em; margin-left: -2px; }
+
 .link {
     font: 400 13px/1.4 var(--mono);
     text-decoration: underline;
     text-decoration-thickness: 1px;
 }
+button.link {
+    padding: 0;
+    background: none;
+    border: 0;
+    color: inherit;
+    cursor: pointer;
+}
+button.link:hover { color: var(--hot); }
 .link.off {
     color: var(--faint);
     text-decoration: none;
@@ -429,6 +452,7 @@ canvas.heat[data-live] { cursor: crosshair; touch-action: pan-y; }
 .screen:not(:has(.hud)) canvas.heat { --heat-y: 0.5; }
 .screen.wide:not(:has(.hud)) canvas.heat { height: clamp(220px, 22vw, 340px); }
 .screen.tall canvas.heat { height: clamp(340px, 40vw, 580px); --heat-size: 0.5; }
+.screen.short canvas.heat { height: clamp(260px, 26vw, 400px); }
 .hud {
     position: absolute;
     left: 0;
@@ -450,7 +474,9 @@ canvas.heat[data-live] { cursor: crosshair; touch-action: pan-y; }
 
 .tabs {
     display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+    /* one equal column per button, however many there are */
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(0, 1fr);
     margin-top: 14px;
     border: var(--rule) solid var(--ink);
 }
@@ -874,8 +900,9 @@ canvas.heat[data-live] { cursor: crosshair; touch-action: pan-y; }
     .screen canvas.heat { height: auto; aspect-ratio: 4 / 3; --heat-lines: 3; --heat-band: 0.84; --heat-size: 0.5; --heat-fit: 0.82; }
     .screen.wide canvas.heat { height: auto; aspect-ratio: 2 / 1; }
     .screen.tall canvas.heat { height: auto; aspect-ratio: 4 / 3; }
+    .screen.short canvas.heat { height: auto; aspect-ratio: 4 / 3; }
     /* one per row, so each line has room to read */
-    .tabs { grid-template-columns: minmax(0, 1fr); }
+    .tabs { grid-auto-flow: row; grid-template-columns: minmax(0, 1fr); }
     .tabs [role='tab'] + [role='tab'] { border-left: 0; border-top: var(--rule) solid var(--ink); }
     .tabs [role='tab'] { padding: 14px 14px 16px; }
     .cols .nm { font-size: 11px; }

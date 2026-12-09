@@ -113,8 +113,10 @@
             const walk = (from, left, acc) => {
                 if (left === 1) {
                     const rows = [...acc, words.slice(from).join(' ')];
-                    const wide = Math.max(...rows.map(r => width(r, 100)));
-                    if (!best || wide < best.wide) best = { rows, wide };
+                    const ws = rows.map(r => width(r, 100)), wide = Math.max(...ws);
+                    // narrowest wins; near ties go to the most even lines ("open to / work and", not "open / to work and")
+                    const ragged = ws.reduce((t, x) => t + (wide - x) ** 2, 0);
+                    if (!best || wide < best.wide * 0.98 || (wide <= best.wide * 1.02 && ragged < best.ragged)) best = { rows, wide, ragged };
                     return;
                 }
                 for (let i = from + 1; i <= words.length - left + 1; i++) walk(i, left - 1, [...acc, words.slice(from, i).join(' ')]);
