@@ -477,15 +477,17 @@ canvas.heat[data-live] { cursor: crosshair; touch-action: pan-y; }
     background: none;
     border: 0;
     text-align: left;
-    font: 700 clamp(14px, 1.25vw, 18px)/1.15 var(--display);
-    font-stretch: 112%;
     cursor: pointer;
 }
 .tabs [role='tab'] + [role='tab'] { border-left: var(--rule) solid var(--ink); }
-.tabs [role='tab'] span { font: 400 12px var(--mono); color: var(--faint); }
-.tabs [role='tab']:hover { color: var(--hot); }
+.tabs .no { font: 400 12px var(--mono); color: var(--faint); }
+.tabs .t { display: flex; flex-direction: column; gap: 8px; }
+.tabs .t b { font: 700 clamp(15px, 1.3vw, 19px)/1.15 var(--display); font-stretch: 112%; }
+/* every project's one line stays on show, not only the picked one's */
+.tabs .t small { font: 400 14px/1.45 var(--text); color: var(--dim); }
+.tabs [role='tab']:not([aria-selected='true']):hover b { color: var(--hot); }
 .tabs [role='tab'][aria-selected='true'] { background: var(--ink); color: var(--bg); }
-.tabs [role='tab'][aria-selected='true'] span { color: var(--bg); }
+.tabs [role='tab'][aria-selected='true'] :is(.no, small) { color: var(--bg); }
 .tabs [role='tab']:focus-visible { outline-offset: -6px; }
 
 /* notes for the picked button, joined to the strip */
@@ -884,9 +886,10 @@ canvas.heat[data-live] { cursor: crosshair; touch-action: pan-y; }
     .screen canvas.heat { height: auto; aspect-ratio: 4 / 3; --heat-lines: 3; --heat-band: 0.84; --heat-size: 0.5; --heat-fit: 0.82; }
     .screen.wide canvas.heat { height: auto; aspect-ratio: 2 / 1; }
     .screen.tall canvas.heat { height: auto; aspect-ratio: 4 / 3; }
-    .tabs { grid-template-columns: 1fr 1fr; }
-    .tabs [role='tab']:nth-child(3) { border-left: 0; }
-    .tabs [role='tab']:nth-child(n + 3) { border-top: var(--rule) solid var(--ink); }
+    /* one per row, so each line has room to read */
+    .tabs { grid-template-columns: minmax(0, 1fr); }
+    .tabs [role='tab'] + [role='tab'] { border-left: 0; border-top: var(--rule) solid var(--ink); }
+    .tabs [role='tab'] { padding: 14px 14px 16px; }
     .cols .nm { font-size: 11px; }
 
     .controls { grid-template-columns: minmax(0, 1fr); }
