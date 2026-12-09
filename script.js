@@ -196,6 +196,11 @@
         flash(t);
     }
 
+    /* ── copy buttons: data-copy holds the text ───────────────── */
+    $$('[data-copy]').forEach(b => b.addEventListener('click', async () => {
+        toast((await copy(b.dataset.copy)) ? (b.dataset.done || 'copied') : 'copy failed');
+    }));
+
     /* ── copy-link buttons next to every shareable heading ───── */
     $$('[data-share][id]').forEach(target => {
         const heading = $('.label, h3, h2', target);

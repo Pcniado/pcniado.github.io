@@ -311,6 +311,14 @@ h3 a:hover { text-decoration: underline; text-decoration-thickness: var(--rule);
     text-decoration: underline;
     text-decoration-thickness: 1px;
 }
+button.link {
+    padding: 0;
+    background: none;
+    border: 0;
+    color: inherit;
+    cursor: pointer;
+}
+button.link:hover { color: var(--hot); }
 .link.off {
     color: var(--faint);
     text-decoration: none;
@@ -444,6 +452,7 @@ canvas.heat[data-live] { cursor: crosshair; touch-action: pan-y; }
 .screen:not(:has(.hud)) canvas.heat { --heat-y: 0.5; }
 .screen.wide:not(:has(.hud)) canvas.heat { height: clamp(220px, 22vw, 340px); }
 .screen.tall canvas.heat { height: clamp(340px, 40vw, 580px); --heat-size: 0.5; }
+.screen.short canvas.heat { height: clamp(260px, 26vw, 400px); }
 .hud {
     position: absolute;
     left: 0;
@@ -891,6 +900,7 @@ canvas.heat[data-live] { cursor: crosshair; touch-action: pan-y; }
     .screen canvas.heat { height: auto; aspect-ratio: 4 / 3; --heat-lines: 3; --heat-band: 0.84; --heat-size: 0.5; --heat-fit: 0.82; }
     .screen.wide canvas.heat { height: auto; aspect-ratio: 2 / 1; }
     .screen.tall canvas.heat { height: auto; aspect-ratio: 4 / 3; }
+    .screen.short canvas.heat { height: auto; aspect-ratio: 4 / 3; }
     /* one per row, so each line has room to read */
     .tabs { grid-auto-flow: row; grid-template-columns: minmax(0, 1fr); }
     .tabs [role='tab'] + [role='tab'] { border-left: 0; border-top: var(--rule) solid var(--ink); }
