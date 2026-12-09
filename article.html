@@ -31,19 +31,21 @@
 
     <main id="top">
         <article>
-            <header class="hero wrap g">
+            <header class="hero wrap">
                 <p class="meta"><span id="article-index">write-up</span><span id="article-date"></span><span id="article-tags"></span><span id="article-readtime"></span></p>
-                <h1 class="title" id="article-title" style="font-size: clamp(40px, 6.4vw, 104px); line-height: 0.9">loading…</h1>
-            </header>
-
-            <div class="sec wrap g article" style="margin-top: clamp(32px, 4vw, 56px)">
-                <p class="lab mono dim">text</p>
-                <div class="body">
-                    <div class="article-body prose" id="article-body"></div>
-                    <div class="btns" style="margin-top: 56px">
-                        <a class="btn ghost" href="index.html#writeups">← all write-ups</a>
+                <h1 class="sr-only" id="article-title">loading…</h1>
+                <div class="frame screen tall" data-warm>
+                    <canvas class="heat" id="article-heat" data-seed="write-up" data-text="" data-fit="0.88"
+                        data-size="0.34" data-lines="3" data-res="3" data-live aria-hidden="true"></canvas>
+                    <div class="hud">
+                        <p id="article-desc"></p>
+                        <div class="go"><a class="btn ghost" href="index.html#writeups">← all write-ups</a></div>
                     </div>
                 </div>
+            </header>
+
+            <div class="part wrap article">
+                <div class="article-body prose" id="article-body"></div>
             </div>
         </article>
     </main>
@@ -67,6 +69,7 @@
     </footer>
 
     <script src="data.js"></script>
+    <script src="assets/heat.js"></script>
     <script src="script.js"></script>
 </body>
 

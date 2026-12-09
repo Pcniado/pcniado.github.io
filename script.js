@@ -30,16 +30,16 @@
 
     const rows = $('#writeup-rows');
     if (rows) {
-        rows.innerHTML = list.length ? list.map(a => `
+        rows.innerHTML = list.length ? list.map((a, i) => `
             <li id="w-${esc(a.id)}">
-                <span class="ico date">${esc(a.date)}</span>
+                <span class="when">${String(i + 1).padStart(2, '0')} · ${esc(a.date)}</span>
                 <div class="name">
                     <h3><a href="${base}article.html?id=${encodeURIComponent(a.id)}">${esc(a.title)}</a></h3>
                     <p>${esc(a.description)}</p>
                 </div>
                 <p class="kind">${tagline(a.tags || [a.category])}</p>
-                <div class="go"><a class="link" href="${base}article.html?id=${encodeURIComponent(a.id)}">read →</a></div>
-            </li>`).join('') : '<li><span class="ico date"></span><div class="name"><p>nothing yet.</p></div></li>';
+                <span class="go" aria-hidden="true">read →</span>
+            </li>`).join('') : '<li><span class="when">—</span><div class="name"><p>nothing yet.</p></div></li>';
     }
 
     const title = $('#article-title');
@@ -47,22 +47,27 @@
         const id = new URLSearchParams(location.search).get('id');
         const idx = list.findIndex(a => a.id === id);
         const a = list[idx];
+        const heat = $('#article-heat');
         if (a) {
             $('#article-index').textContent = `write-up ${String(idx + 1).padStart(2, '0')}`;
             title.textContent = a.title;
             $('#article-date').textContent = a.date;
             $('#article-tags').innerHTML = tagline(a.tags || [a.category]);
             $('#article-readtime').textContent = a.readTime;
+            $('#article-desc').textContent = a.description;
             $('#article-body').innerHTML = a.content;
             document.title = `${a.title} — pcniado`;
         } else {
             $('#article-index').textContent = 'write-up ??';
             title.textContent = 'no write-up with that id.';
-            $('#article-body').innerHTML = '<p>it might have moved, or it never existed. <a href="index.html#writeups">back to the list</a>.</p>';
+            $('#article-desc').textContent = 'it might have moved, or it never existed.';
+            $('#article-body').innerHTML = '<p><a href="index.html#writeups">back to the list</a>.</p>';
         }
+        // the title, in heat: it gathers out of nothing
+        if (heat) heat.dataset.text = a ? a.title : 'not found';
     }
 
-    /* ── work: project buttons switch the thermal screen ───── */
+    /* ── shows: buttons switch the thermal screen and its panels ── */
     $$('[data-show]').forEach(show => {
         const heat = $('canvas.heat', show);
         const tabs = $$('[role="tab"]', show);
@@ -71,24 +76,27 @@
                 const on = t === tab;
                 t.setAttribute('aria-selected', String(on));
                 t.tabIndex = on ? 0 : -1;
-                document.getElementById(t.getAttribute('aria-controls')).hidden = !on;
+                // one button can own several panels: the bar on the screen and the notes under it
+                t.getAttribute('aria-controls').split(' ').forEach(id => { document.getElementById(id).hidden = !on; });
             });
             if (heat) heat.dataset.text = tab.dataset.name;
             if (focus) tab.focus();
         };
+        // the address follows the pick, so it can be shared
+        const keep = t => { if (t.dataset.hash) history.replaceState(null, '', '#' + t.dataset.hash); };
         tabs.forEach((t, i) => {
-            t.addEventListener('click', () => select(t));
+            t.addEventListener('click', () => { select(t); keep(t); });
             t.addEventListener('keydown', e => {
                 const k = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key];
-                if (k) { e.preventDefault(); select(tabs[(i + k + tabs.length) % tabs.length], true); }
-                else if (e.key === 'Home') { e.preventDefault(); select(tabs[0], true); }
-                else if (e.key === 'End') { e.preventDefault(); select(tabs[tabs.length - 1], true); }
+                const to = k ? tabs[(i + k + tabs.length) % tabs.length]
+                    : e.key === 'Home' ? tabs[0] : e.key === 'End' ? tabs[tabs.length - 1] : null;
+                if (to) { e.preventDefault(); select(to, true); keep(to); }
             });
         });
-        // old links to a project (#dat1-gui) open that project here
+        // a link to a project (#dat1-gui) opens that project here
         const fromHash = () => {
             const t = tabs.find(x => x.dataset.hash === location.hash.slice(1));
-            if (t) { select(t); show.scrollIntoView({ block: 'center' }); }
+            if (t) { select(t); show.scrollIntoView({ block: 'start' }); }
         };
         fromHash();
         addEventListener('hashchange', fromHash);

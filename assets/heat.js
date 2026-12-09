@@ -7,7 +7,7 @@
  *   data-size="0.5"               text height as a share of the field, so tags match
  *   data-y="0.4" data-band="0.6"  where the text sits, how much height two lines may take
  *   data-lines="2"                at most this many lines
- *                                 (--heat-y, --heat-band, --heat-size, --heat-lines in css win, so a breakpoint can move the text)
+ *                                 (--heat-y, --heat-band, --heat-size, --heat-lines, --heat-fit in css win, so a breakpoint can move the text)
  *   data-set="a|b|c"              every text this field will show: all get one size
  *                                 change data-text later and the heat moves over
  *   data-values="173,136,17,..."  one source per value, its area ∝ the value (a chart)
@@ -169,7 +169,7 @@
         const st = { w: 0, h: 0, img: null, mask: null, prev: null, k: 1, t: rand() * 100, mouse: { x: 0.5, y: 0.5, heat: 0, on: false } };
         const css = (name, attr, def) => parseFloat(getComputedStyle(cv).getPropertyValue(name)) || +attr || def;
         const makeMask = () => d.text ? textMask(d.text, st.w, st.h, {
-            fill: +d.fit || 0.74, scale: css('--heat-size', d.size, 0.72),
+            fill: css('--heat-fit', d.fit, 0.74), scale: css('--heat-size', d.size, 0.72),
             y: css('--heat-y', d.y, 0.53), band: css('--heat-band', d.band, 0.8), lines: css('--heat-lines', d.lines, 2),
             set: d.set ? d.set.split('|') : null,
         }) : null;
@@ -212,6 +212,8 @@
             st.img = ctx.createImageData(w, h);
             st.mask = makeMask();
             st.prev = st.prevSoft = st.maskSoft = null;
+            // a chart's sources sit on one line, which css can move (to clear a bar over the field)
+            if (d.values) { const y = css('--heat-y', d.y, 0.5); blobs.forEach(b => { b.y = y; }); }
             st.k = 1;
             return true;
         }
@@ -240,7 +242,7 @@
                         let mv = mask[i];
                         if (prev) {
                             // morph: crossfade the letters and blend toward the spread-out heat halfway through
-                            mv = (prev[i] + (mask[i] - prev[i]) * k) * (1 - spread) + (ps[i] + (ms[i] - ps[i]) * k) * spread;
+                            mv = (prev[i] + (mask[i] - prev[i]) * k) * (1 - spread) + (ps[i] + (ms[i] - ps[i]) * k) * spread * 0.75;
                         }
                         f += mv * gain;
                     }
@@ -281,8 +283,10 @@
         // new text: the old letters cool down while the new ones warm up
         new MutationObserver(() => {
             if (!st.w) return;
-            st.prev = st.k < 1 && st.prev ? st.prev.map((p, i) => p + (st.mask[i] - p) * st.k) : st.mask;
-            st.mask = makeMask();
+            // from no text, the letters gather out of nothing
+            const none = () => new Float32Array(st.w * st.h), cur = st.mask || none();
+            st.prev = st.k < 1 && st.prev ? st.prev.map((p, i) => p + (cur[i] - p) * st.k) : cur;
+            st.mask = makeMask() || none();
             st.prevSoft = soften(st.prev);
             st.maskSoft = soften(st.mask);
             st.k = d.live === undefined || reduced ? 1 : 0;

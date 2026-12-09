@@ -20,7 +20,7 @@
 </head>
 
 <body data-base="../">
-    <a class="skip" href="#lunaengineio">skip to the tools</a>
+    <a class="skip" href="#tools">skip to the tools</a>
 
     <header class="nav">
         <div class="wrap">
@@ -46,155 +46,145 @@
                     atmospheres, archives. i write the tooling, other people build the mods. most of it is open
                     source.</p>
             </div>
-
-            <nav class="toc" aria-label="tools on this page">
-                <a href="#lunaengineio">luna engine io tools <small>blender add-on</small></a>
-                <a href="#suitdamagepatcher">custom suit damage patcher <small>drag &amp; drop exe</small></a>
-                <a href="#atmosphereslots">atmosphere slots <small>sdk + core + converter</small></a>
-                <a href="#dat1gui">dat1-gui <small>archive browser</small></a>
-            </nav>
         </section>
 
-        <section class="part wrap tool" id="lunaengineio" data-share aria-labelledby="luna-h">
-            <header class="tool-head" data-warm>
-                <span class="ico" aria-hidden="true"><canvas class="heat" data-text="luna" data-size="0.5" data-fit="0.78" data-live></canvas></span>
-                <div class="name">
-                    <p class="kind">tool 1 of 4 · blender add-on · python · nexus + github</p>
-                    <h2 id="luna-h">luna engine io tools</h2>
-                </div>
+        <section class="part wrap" id="tools" data-share aria-labelledby="tools-h2">
+            <header class="part-head">
+                <h2 id="tools-h2">tools</h2>
+                <p>pick one for what it does, what it needs and how to install it</p>
             </header>
-            <div class="docs">
-                <div class="txt">
-                    <p>pulls models and animations out of the game and puts them back, without leaving blender.
-                        compiled <code>.model</code> files and <code>.animclip</code> animations both round-trip, and
-                        the rig, shape keys and camera data come along.</p>
-                    <ul class="does">
-                        <li>import one or more compiled <code>.model</code> files; export selected model hierarchies
-                            back to luna engine format.</li>
-                        <li>import <code>.animclip</code> files and apply them to an existing armature or camera.</li>
-                        <li>shape key management for morph2 deformations.</li>
-                        <li>ziva2 rig evaluation tools.</li>
-                        <li>camera animation support alongside skeletal animation.</li>
-                    </ul>
-                </div>
-                <dl class="spec">
-                    <dt>requires</dt><dd>blender 5.0.0 or newer. python ships with blender, no external
-                        dependencies.</dd>
-                    <dt>install</dt><dd>download the repo, put the files in a folder named
-                        <code>luna_engine_io_tools</code>, then install it from blender's add-ons preferences.</dd>
-                    <dt>get it</dt><dd>
-                        <div class="acts">
+
+            <div class="show" data-show>
+                <div class="frame screen" data-warm>
+                    <canvas class="heat" data-seed="tools" data-text="luna engine io tools"
+                        data-set="luna engine io tools|custom suit damage patcher|atmosphere slots|dat1-gui"
+                        data-fit="0.88" data-res="3" data-live aria-hidden="true"></canvas>
+
+                    <div class="hud" id="h-luna">
+                        <p class="kind"><b>01 / 04</b> blender add-on · python · nexus + github</p>
+                        <div class="go">
                             <a class="btn" href="https://www.nexusmods.com/marvelsspiderman2/mods/1925" target="_blank" rel="noopener">nexus ↗</a>
                             <a class="link" href="https://github.com/Pcniado/luna_engine_io_tools" target="_blank" rel="noopener">source ↗</a>
                             <a class="link" href="https://github.com/Pcniado/luna_engine_io_tools#readme" target="_blank" rel="noopener">readme ↗</a>
                             <a class="link" href="img/lunaengineio.webp">screenshot ↗</a>
                         </div>
-                    </dd>
-                </dl>
-            </div>
-        </section>
-
-        <section class="part wrap tool" id="suitdamagepatcher" data-share aria-labelledby="suit-h">
-            <header class="tool-head" data-warm>
-                <span class="ico" aria-hidden="true"><canvas class="heat" data-text="suit" data-size="0.5" data-fit="0.78" data-live></canvas></span>
-                <div class="name">
-                    <p class="kind">tool 2 of 4 · drag &amp; drop exe · nexus</p>
-                    <h2 id="suit-h">custom suit damage patcher</h2>
-                </div>
-            </header>
-            <div class="docs">
-                <div class="txt">
-                    <p>custom suits usually come out with damage broken: effects missing, mapped to the wrong spot,
-                        or just invisible in gameplay. drop the <code>.suit</code> on the exe and it rewrites the meshes
-                        and materials so the damage lands where it should.</p>
-                    <ul class="does">
-                        <li>drag and drop a <code>.suit</code>, <code>.modular</code>, or even a <code>.zip</code> /
-                            <code>.rar</code> / <code>.7z</code> onto <code>SuitDamageTool.exe</code>.</li>
-                        <li>the tool walks the meshes and materials and writes the damage mapping for you.</li>
-                        <li>install the newly generated file with overstrike.</li>
-                    </ul>
-                </div>
-                <dl class="spec">
-                    <dt>note</dt><dd>the same model work also enables x-ray behaviour on custom suits.</dd>
-                    <dt>get it</dt><dd>
-                        <div class="acts">
+                    </div>
+                    <div class="hud" id="h-suit" hidden>
+                        <p class="kind"><b>02 / 04</b> drag &amp; drop exe · nexus</p>
+                        <div class="go">
                             <a class="btn" href="https://www.nexusmods.com/marvelsspiderman2/mods/2196" target="_blank" rel="noopener">nexus ↗</a>
                             <span class="link off">source: coming soon</span>
                             <a class="link" href="img/suitdamagepatcher.webp">banner ↗</a>
                         </div>
-                    </dd>
-                </dl>
-            </div>
-        </section>
-
-        <section class="part wrap tool" id="atmosphereslots" data-share aria-labelledby="atmo-h">
-            <header class="tool-head" data-warm>
-                <span class="ico" aria-hidden="true"><canvas class="heat" data-text="atmo" data-size="0.5" data-fit="0.78" data-live></canvas></span>
-                <div class="name">
-                    <p class="kind">tool 3 of 4 · sdk + core + converter · nexus</p>
-                    <h2 id="atmo-h">atmosphere slots</h2>
-                </div>
-            </header>
-            <div class="docs">
-                <div class="txt">
-                    <p>adds new atmosphere slots on top of the vanilla ones, so a custom atmosphere gets its own slot
-                        instead of overwriting a stock weather state. three pieces: an sdk for building atmospheres, a
-                        core mod everyone installs to run them, and a converter for older mods.</p>
-                    <ul class="does">
-                        <li><b>sdk</b>: for mod authors. the kit for making an atmosphere that lives in its own slot.</li>
-                        <li><b>core</b>: for everyone. required by any mod that adds a new atmosphere slot; vanilla
-                            slots stay untouched.</li>
-                        <li><b>converter</b>: experimental. moves existing atmosphere mods over to the new slots.</li>
-                    </ul>
-                </div>
-                <dl class="spec">
-                    <dt>requires</dt><dd>script support enabled in overstrike.</dd>
-                    <dt>get it</dt><dd>
-                        <div class="acts">
+                    </div>
+                    <div class="hud" id="h-atmo" hidden>
+                        <p class="kind"><b>03 / 04</b> sdk + core + converter · nexus</p>
+                        <div class="go">
                             <a class="btn" href="https://www.nexusmods.com/marvelsspiderman2/mods/2302" target="_blank" rel="noopener">core ↗</a>
                             <a class="link" href="https://www.nexusmods.com/marvelsspiderman2/mods/2300" target="_blank" rel="noopener">sdk ↗</a>
                             <a class="link" href="https://www.nexusmods.com/marvelsspiderman2/mods/2301" target="_blank" rel="noopener">converter ↗</a>
                             <span class="link off">source: coming soon</span>
                             <a class="link" href="img/atmosphereslots.webp">screenshot ↗</a>
                         </div>
-                    </dd>
-                </dl>
-            </div>
-        </section>
-
-        <section class="part wrap tool" id="dat1gui" data-share aria-labelledby="dat1-h">
-            <header class="tool-head" data-warm>
-                <span class="ico" aria-hidden="true"><canvas class="heat" data-text="dat1" data-size="0.5" data-fit="0.78" data-live></canvas></span>
-                <div class="name">
-                    <p class="kind">tool 4 of 4 · archive browser · c# / .net · github</p>
-                    <h2 id="dat1-h">dat1-gui</h2>
-                </div>
-            </header>
-            <div class="docs">
-                <div class="txt">
-                    <p>open up the asset archives behind the pc ports and actually work in them: textures, configs and
-                        audio in one window, with python scripting for when clicking through gets old. built on top of
-                        tkachov's original modding tool.</p>
-                    <ul class="does">
-                        <li>project system so your work is preserved between sessions.</li>
-                        <li>sandboxed python scripting.</li>
-                        <li>texture viewer and config editor.</li>
-                        <li><code>.wem</code> audio naming plus a built-in player (vgmstream).</li>
-                    </ul>
-                </div>
-                <dl class="spec">
-                    <dt>requires</dt><dd>.net 7.0 desktop runtime.</dd>
-                    <dt>start</dt><dd>grab the newest build from releases, run <code>DAT1-GUI.exe</code>, then open a
-                        table of contents file from the file menu.</dd>
-                    <dt>get it</dt><dd>
-                        <div class="acts">
+                    </div>
+                    <div class="hud" id="h-dat1" hidden>
+                        <p class="kind"><b>04 / 04</b> archive browser · c# / .net · github</p>
+                        <div class="go">
                             <a class="btn" href="https://github.com/Pcniado/DAT1-GUI/releases" target="_blank" rel="noopener">releases ↗</a>
                             <a class="link" href="https://github.com/Pcniado/DAT1-GUI" target="_blank" rel="noopener">source ↗</a>
                             <a class="link" href="https://github.com/Pcniado/DAT1-GUI/issues" target="_blank" rel="noopener">issues ↗</a>
                             <a class="link" href="img/dat1gui.webp">screenshot ↗</a>
                         </div>
-                    </dd>
-                </dl>
+                    </div>
+                </div>
+
+                <div class="tabs" role="tablist" aria-label="tools">
+                    <button type="button" role="tab" id="t-luna" aria-controls="h-luna d-luna" aria-selected="true" data-name="luna engine io tools" data-hash="lunaengineio"><span>01</span>luna engine io tools</button>
+                    <button type="button" role="tab" id="t-suit" aria-controls="h-suit d-suit" aria-selected="false" tabindex="-1" data-name="custom suit damage patcher" data-hash="suitdamagepatcher"><span>02</span>custom suit damage patcher</button>
+                    <button type="button" role="tab" id="t-atmo" aria-controls="h-atmo d-atmo" aria-selected="false" tabindex="-1" data-name="atmosphere slots" data-hash="atmosphereslots"><span>03</span>atmosphere slots</button>
+                    <button type="button" role="tab" id="t-dat1" aria-controls="h-dat1 d-dat1" aria-selected="false" tabindex="-1" data-name="dat1-gui" data-hash="dat1gui"><span>04</span>dat1-gui</button>
+                </div>
+
+                <div class="sheet">
+                    <div class="docs" id="d-luna" role="tabpanel" aria-labelledby="t-luna" tabindex="0">
+                        <div class="txt">
+                            <h3>luna engine io tools</h3>
+                            <p>pulls models and animations out of the game and puts them back, without leaving blender.
+                                compiled <code>.model</code> files and <code>.animclip</code> animations both round-trip, and
+                                the rig, shape keys and camera data come along.</p>
+                            <ul class="does">
+                                <li>import one or more compiled <code>.model</code> files; export selected model hierarchies
+                                    back to luna engine format.</li>
+                                <li>import <code>.animclip</code> files and apply them to an existing armature or camera.</li>
+                                <li>shape key management for morph2 deformations.</li>
+                                <li>ziva2 rig evaluation tools.</li>
+                                <li>camera animation support alongside skeletal animation.</li>
+                            </ul>
+                        </div>
+                        <dl class="spec">
+                            <dt>requires</dt><dd>blender 5.0.0 or newer. python ships with blender, no external
+                                dependencies.</dd>
+                            <dt>install</dt><dd>download the repo, put the files in a folder named
+                                <code>luna_engine_io_tools</code>, then install it from blender's add-ons preferences.</dd>
+                        </dl>
+                    </div>
+
+                    <div class="docs" id="d-suit" role="tabpanel" aria-labelledby="t-suit" tabindex="0" hidden>
+                        <div class="txt">
+                            <h3>custom suit damage patcher</h3>
+                            <p>custom suits usually come out with damage broken: effects missing, mapped to the wrong spot,
+                                or just invisible in gameplay. drop the <code>.suit</code> on the exe and it rewrites the meshes
+                                and materials so the damage lands where it should.</p>
+                            <ul class="does">
+                                <li>drag and drop a <code>.suit</code>, <code>.modular</code>, or even a <code>.zip</code> /
+                                    <code>.rar</code> / <code>.7z</code> onto <code>SuitDamageTool.exe</code>.</li>
+                                <li>the tool walks the meshes and materials and writes the damage mapping for you.</li>
+                                <li>install the newly generated file with overstrike.</li>
+                            </ul>
+                        </div>
+                        <dl class="spec">
+                            <dt>note</dt><dd>the same model work also enables x-ray behaviour on custom suits.</dd>
+                        </dl>
+                    </div>
+
+                    <div class="docs" id="d-atmo" role="tabpanel" aria-labelledby="t-atmo" tabindex="0" hidden>
+                        <div class="txt">
+                            <h3>atmosphere slots</h3>
+                            <p>adds new atmosphere slots on top of the vanilla ones, so a custom atmosphere gets its own slot
+                                instead of overwriting a stock weather state. three pieces: an sdk for building atmospheres, a
+                                core mod everyone installs to run them, and a converter for older mods.</p>
+                            <ul class="does">
+                                <li><b>sdk</b>: for mod authors. the kit for making an atmosphere that lives in its own slot.</li>
+                                <li><b>core</b>: for everyone. required by any mod that adds a new atmosphere slot; vanilla
+                                    slots stay untouched.</li>
+                                <li><b>converter</b>: experimental. moves existing atmosphere mods over to the new slots.</li>
+                            </ul>
+                        </div>
+                        <dl class="spec">
+                            <dt>requires</dt><dd>script support enabled in overstrike.</dd>
+                        </dl>
+                    </div>
+
+                    <div class="docs" id="d-dat1" role="tabpanel" aria-labelledby="t-dat1" tabindex="0" hidden>
+                        <div class="txt">
+                            <h3>dat1-gui</h3>
+                            <p>open up the asset archives behind the pc ports and actually work in them: textures, configs and
+                                audio in one window, with python scripting for when clicking through gets old. built on top of
+                                tkachov's original modding tool.</p>
+                            <ul class="does">
+                                <li>project system so your work is preserved between sessions.</li>
+                                <li>sandboxed python scripting.</li>
+                                <li>texture viewer and config editor.</li>
+                                <li><code>.wem</code> audio naming plus a built-in player (vgmstream).</li>
+                            </ul>
+                        </div>
+                        <dl class="spec">
+                            <dt>requires</dt><dd>.net 7.0 desktop runtime.</dd>
+                            <dt>start</dt><dd>grab the newest build from releases, run <code>DAT1-GUI.exe</code>, then open a
+                                table of contents file from the file menu.</dd>
+                        </dl>
+                    </div>
+                </div>
             </div>
         </section>
 
@@ -202,23 +192,28 @@
             <header class="part-head">
                 <h2 id="also-h">also</h2>
             </header>
-            <div>
-                <ol class="rows">
-                    <li>
-                        <span class="when">repo / data</span>
-                        <span class="t"><a href="https://github.com/Pcniado/IGHASHES" target="_blank" rel="noopener">ighashes ↗</a></span>
-                        <p class="d">asset name hash lists: what turns opaque archive ids back into readable file
-                            names.</p>
-                    </li>
-                    <li>
-                        <span class="when">bonus</span>
-                        <span class="t"><a href="gallery.html">archive gallery →</a></span>
-                        <p class="d">352 images from insomniac playtest surveys, deduplicated and searchable.</p>
-                    </li>
-                </ol>
-                <p class="note" style="margin-top: 40px">not affiliated with or endorsed by insomniac games. all tools
-                    are unofficial, community made, and for use with legally owned copies of the games.</p>
-            </div>
+            <ol class="list">
+                <li>
+                    <span class="when">repo / data</span>
+                    <div class="name">
+                        <h3><a href="https://github.com/Pcniado/IGHASHES" target="_blank" rel="noopener">ighashes</a></h3>
+                        <p>asset name hash lists: what turns opaque archive ids back into readable file names.</p>
+                    </div>
+                    <p class="kind">github</p>
+                    <span class="go" aria-hidden="true">↗</span>
+                </li>
+                <li>
+                    <span class="when">bonus</span>
+                    <div class="name">
+                        <h3><a href="gallery.html">archive gallery</a></h3>
+                        <p>352 images from insomniac playtest surveys, deduplicated and searchable.</p>
+                    </div>
+                    <p class="kind">this site</p>
+                    <span class="go" aria-hidden="true">→</span>
+                </li>
+            </ol>
+            <p class="note">not affiliated with or endorsed by insomniac games. all tools are unofficial, community
+                made, and for use with legally owned copies of the games.</p>
         </section>
     </main>
 

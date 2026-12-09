@@ -58,35 +58,40 @@
             </div>
         </section>
 
-        <section class="sec wrap g" aria-labelledby="chart-h">
-            <div class="lab">
+        <section class="part wrap" id="by-game" aria-labelledby="chart-h">
+            <header class="part-head">
                 <h2 id="chart-h">by game</h2>
-                <small>click a column to filter</small>
-            </div>
-            <div class="body">
-                <figure class="fig chart">
-                    <div class="frame">
-                        <canvas class="heat" data-values="173,136,17,17,4,3,1,1" data-live role="img"
-                            aria-label="heat chart: one heat source per game, sized by how many archive images it has"></canvas>
+                <p>mostly sunset overdrive and spider-man</p>
+            </header>
+            <figure class="fig chart">
+                <div class="frame screen wide" data-warm>
+                    <canvas class="heat" data-values="173,136,17,17,4,3,1,1" data-live role="img"
+                        aria-label="heat chart: one heat source per game, sized by how many archive images it has"></canvas>
+                    <div class="hud">
+                        <p class="kind"><b>fig. 1</b> images per game · area ∝ count</p>
+                        <p class="kind">pick a column below to filter ↓</p>
                     </div>
-                    <div class="cols" style="--n: 8" role="group" aria-label="filter by game">
-                        <button type="button" data-project="Sunset Overdrive / Iggy" aria-pressed="false"><span class="n">173</span><span class="nm">sunset overdrive / iggy</span></button>
-                        <button type="button" data-project="Marvel's Spider-Man / i20" aria-pressed="false"><span class="n">136</span><span class="nm">marvel's spider-man / i20</span></button>
-                        <button type="button" data-project="Miles Morales / i31" aria-pressed="false"><span class="n">17</span><span class="nm">miles morales / i31</span></button>
-                        <button type="button" data-project="Feral Rites" aria-pressed="false"><span class="n">17</span><span class="nm">feral rites</span></button>
-                        <button type="button" data-project="Ratchet &amp; Clank: FFA" aria-pressed="false"><span class="n">4</span><span class="nm">ratchet &amp; clank: ffa</span></button>
-                        <button type="button" data-project="Unknown prototype" aria-pressed="false"><span class="n">3</span><span class="nm">unknown prototype</span></button>
-                        <button type="button" data-project="Internal prototype / i15" aria-pressed="false"><span class="n">1</span><span class="nm">internal prototype / i15</span></button>
-                        <button type="button" data-project="Internal / event" aria-pressed="false"><span class="n">1</span><span class="nm">internal / event</span></button>
-                    </div>
-                    <figcaption class="cap"><b>fig. 1</b><span>images per game. area ∝ count.</span></figcaption>
-                </figure>
-            </div>
+                </div>
+                <div class="cols" style="--n: 8" role="group" aria-label="filter by game">
+                    <button type="button" data-project="Sunset Overdrive / Iggy" aria-pressed="false"><span class="n">173</span><span class="nm">sunset overdrive / iggy</span></button>
+                    <button type="button" data-project="Marvel's Spider-Man / i20" aria-pressed="false"><span class="n">136</span><span class="nm">marvel's spider-man / i20</span></button>
+                    <button type="button" data-project="Miles Morales / i31" aria-pressed="false"><span class="n">17</span><span class="nm">miles morales / i31</span></button>
+                    <button type="button" data-project="Feral Rites" aria-pressed="false"><span class="n">17</span><span class="nm">feral rites</span></button>
+                    <button type="button" data-project="Ratchet &amp; Clank: FFA" aria-pressed="false"><span class="n">4</span><span class="nm">ratchet &amp; clank: ffa</span></button>
+                    <button type="button" data-project="Unknown prototype" aria-pressed="false"><span class="n">3</span><span class="nm">unknown prototype</span></button>
+                    <button type="button" data-project="Internal prototype / i15" aria-pressed="false"><span class="n">1</span><span class="nm">internal prototype / i15</span></button>
+                    <button type="button" data-project="Internal / event" aria-pressed="false"><span class="n">1</span><span class="nm">internal / event</span></button>
+                </div>
+            </figure>
         </section>
 
-        <section class="sec wrap" id="archive" aria-label="images">
+        <section class="part wrap" id="archive" aria-labelledby="images-h">
+            <header class="part-head">
+                <h2 id="images-h">images</h2>
+                <p>thermal or original, click one to open it</p>
+            </header>
             <div class="controls" role="search" aria-label="filter the archive">
-                <label>
+                <label class="q">
                     <span>search</span>
                     <input id="archive-search" type="search" placeholder="survey, project, filename…" autocomplete="off">
                 </label>
