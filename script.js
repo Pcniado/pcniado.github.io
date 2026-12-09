@@ -1,392 +1,235 @@
-const FIELD_CHARS = ['\u00b7', '+', 'x', '*', '0', '1'];
+/* script.js — shared by every page.
+ * nav progress, write-up lists, the article page, copy-link [#] buttons,
+ * and the character-field flash on whatever the URL points at.
+ */
+(() => {
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const $ = (s, el = document) => el.querySelector(s);
+    const $$ = (s, el = document) => [...el.querySelectorAll(s)];
+    const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
-// The drifting character field used behind the whole page, and again as a
-// one-shot flash on whichever section the URL points at.
-function drawAsciiField(ctx, width, height, charSize, time, alphaScale) {
-    const cols = Math.ceil(width / charSize);
-    const rows = Math.ceil(height / charSize);
+    /* ── scroll position in the nav hairline ─────────────────── */
+    const progress = $('.progress');
+    if (progress) {
+        let queued = false;
+        const update = () => {
+            queued = false;
+            const max = document.documentElement.scrollHeight - innerHeight;
+            progress.style.setProperty('--p', max > 0 ? Math.min(1, scrollY / max).toFixed(4) : 0);
+        };
+        addEventListener('scroll', () => { if (!queued) { queued = true; requestAnimationFrame(update); } }, { passive: true });
+        addEventListener('resize', update);
+        update();
+    }
 
-    for (let y = 0; y < rows; y++) {
-        for (let x = 0; x < cols; x++) {
-            const dist = Math.sqrt((x - cols / 2) ** 2 + (y - rows / 2) ** 2);
-            const angle = dist * 0.1 - time * 2;
-            const wave = Math.sin(angle) + Math.sin(x * 0.2 + time) + Math.sin(y * 0.2 + time);
+    /* ── write-ups ───────────────────────────────────────────── */
+    const list = typeof articles !== 'undefined' ? articles : [];
+    const base = document.body.dataset.base || '';
 
-            const val = (wave + 3) / 6;
-            let charIndex = Math.floor(val * FIELD_CHARS.length);
-            if (charIndex < 0) charIndex = 0;
-            if (charIndex >= FIELD_CHARS.length) charIndex = FIELD_CHARS.length - 1;
+    const tagline = tags => (tags || []).map(esc).join(' / ');
 
-            const brightness = Math.floor(val * 255);
-            const alpha = ((val * 0.5) + 0.1) * alphaScale;
+    const rows = $('#writeup-rows');
+    if (rows) {
+        rows.innerHTML = list.length ? list.map(a => `
+            <li class="row" id="w-${esc(a.id)}">
+                <span class="when">${esc(a.date)}</span>
+                <span class="t"><a href="${base}article.html?id=${encodeURIComponent(a.id)}">${esc(a.title)}</a></span>
+                <span class="k">${tagline(a.tags || [a.category])}</span>
+                <p class="d">${esc(a.description)}</p>
+            </li>`).join('') : '<li class="row"><span class="t dim">nothing yet.</span></li>';
+    }
 
-            ctx.fillStyle = `rgba(${brightness}, ${brightness}, ${brightness}, ${alpha})`;
-            ctx.fillText(FIELD_CHARS[charIndex], x * charSize + charSize / 2, y * charSize + charSize / 2);
+    const title = $('#article-title');
+    if (title) {
+        const id = new URLSearchParams(location.search).get('id');
+        const idx = list.findIndex(a => a.id === id);
+        const a = list[idx];
+        if (a) {
+            $('#article-index').textContent = `write-up ${String(idx + 1).padStart(2, '0')}`;
+            title.textContent = a.title;
+            $('#article-date').textContent = a.date;
+            $('#article-tags').innerHTML = tagline(a.tags || [a.category]);
+            $('#article-readtime').textContent = a.readTime;
+            $('#article-body').innerHTML = a.content;
+            document.title = `${a.title} — pcniado`;
+        } else {
+            $('#article-index').textContent = 'write-up ??';
+            title.textContent = 'no write-up with that id.';
+            $('#article-body').innerHTML = '<p>it might have moved, or it never existed. <a href="index.html#writeups">back to the list</a>.</p>';
         }
     }
-}
 
-document.addEventListener('DOMContentLoaded', () => {
-    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    /* ── the work list: one thermal camera, pointed at the project in view ── */
+    const cam = $('#work-cam');
+    const tagged = $$('[data-tag]');
+    if (cam && tagged.length) {
+        const camName = $('.cam-name');
+        let current = null;
+        const show = li => {
+            if (!li || li === current) return;
+            current = li;
+            tagged.forEach(x => x.classList.toggle('on', x === li));
+            cam.dataset.text = li.dataset.tag;
+            if (camName) camName.textContent = $('h3 a', li).textContent.trim();
+        };
+        // the row nearest the middle of the screen
+        let queued = false;
+        const pick = () => {
+            queued = false;
+            const mid = innerHeight / 2;
+            let best = tagged[0], bestD = Infinity;
+            tagged.forEach(li => {
+                const r = li.getBoundingClientRect();
+                const dist = r.top > mid ? r.top - mid : r.bottom < mid ? mid - r.bottom : 0;
+                if (dist < bestD) { bestD = dist; best = li; }
+            });
+            show(best);
+        };
+        addEventListener('scroll', () => { if (!queued) { queued = true; requestAnimationFrame(pick); } }, { passive: true });
+        tagged.forEach(li => {
+            li.addEventListener('pointerenter', () => show(li));
+            li.addEventListener('focusin', () => show(li));
+        });
+        pick();
+    }
 
-    const canvas = document.getElementById('particle-canvas');
-    if (canvas && !reducedMotion) {
-        const ctx = canvas.getContext('2d');
+    /* ── toast ───────────────────────────────────────────────── */
+    const toast = (() => {
+        let el, timer;
+        return msg => {
+            if (!el) {
+                el = document.createElement('div');
+                el.className = 'toast';
+                el.setAttribute('role', 'status');
+                el.setAttribute('aria-live', 'polite');
+                document.body.appendChild(el);
+            }
+            el.textContent = msg;
+            el.classList.remove('on');
+            void el.offsetWidth;
+            el.classList.add('on');
+            clearTimeout(timer);
+            timer = setTimeout(() => el.classList.remove('on'), 1600);
+        };
+    })();
 
-        let width, height;
-        const charSize = 20;
-        const resizeCanvas = () => {
-            width = window.innerWidth;
-            height = window.innerHeight;
-            canvas.width = width;
-            canvas.height = height;
+    async function copy(text) {
+        try {
+            await navigator.clipboard.writeText(text);
+            return true;
+        } catch {
+            const t = document.createElement('textarea');
+            t.value = text;
+            t.setAttribute('readonly', '');
+            t.style.cssText = 'position:fixed;opacity:0';
+            document.body.appendChild(t);
+            t.select();
+            let ok = false;
+            try { ok = document.execCommand('copy'); } catch { ok = false; }
+            t.remove();
+            return ok;
+        }
+    }
 
-            ctx.font = '14px "Hack", monospace';
+    /* ── the character field: a short burst on the linked section ── */
+    const GLYPHS = ['·', '+', 'x', '*', '0', '1'];
+    const accent = getComputedStyle(document.documentElement).getPropertyValue('--accent').trim() || '#c9f53b';
+
+    function field(ctx, w, h, size, time, alpha) {
+        const cols = Math.ceil(w / size), rows = Math.ceil(h / size);
+        ctx.fillStyle = accent;
+        for (let y = 0; y < rows; y++) {
+            for (let x = 0; x < cols; x++) {
+                const d = Math.hypot(x - cols / 2, y - rows / 2);
+                const v = (Math.sin(d * 0.1 - time * 2) + Math.sin(x * 0.2 + time) + Math.sin(y * 0.2 + time) + 3) / 6;
+                ctx.globalAlpha = Math.max(0, (v * 0.5 + 0.05) * alpha);
+                ctx.fillText(GLYPHS[Math.min(GLYPHS.length - 1, Math.floor(v * GLYPHS.length))], x * size + size / 2, y * size + size / 2);
+            }
+        }
+        ctx.globalAlpha = 1;
+    }
+
+    function flash(el) {
+        if (reduced) return;
+        $$(':scope > .linked-field', el).forEach(o => o.remove());
+        const r = el.getBoundingClientRect();
+        if (!r.height) return;
+        const c = document.createElement('canvas');
+        c.className = 'linked-field';
+        c.setAttribute('aria-hidden', 'true');
+        el.prepend(c);
+        const ctx = c.getContext('2d');
+        const dpr = Math.min(devicePixelRatio || 1, 2);
+        let w = 0, h = 0, start = null;
+        const size = () => {
+            const b = el.getBoundingClientRect();
+            if (Math.round(b.width) === w && Math.round(b.height) === h) return;
+            w = Math.round(b.width); h = Math.round(b.height);
+            c.width = w * dpr; c.height = h * dpr;
+            ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+            ctx.font = '14px "Plex Mono", monospace';
             ctx.textAlign = 'center';
             ctx.textBaseline = 'middle';
         };
-
-        window.addEventListener('resize', resizeCanvas);
-        resizeCanvas();
-
-        // phones don't need 60fps of background texture
-        const frameGap = window.matchMedia('(max-width: 768px)').matches ? 1000 / 24 : 0;
-        let lastFrame = 0;
-
-        function draw(now) {
-            if (frameGap && now - lastFrame < frameGap) {
-                requestAnimationFrame(draw);
-                return;
-            }
-            lastFrame = now || 0;
-
-            ctx.fillStyle = '#000000';
-            ctx.fillRect(0, 0, width, height);
-
-            drawAsciiField(ctx, width, height, charSize, Date.now() * 0.001, 1);
-
-            requestAnimationFrame(draw);
-        }
-
-        draw();
+        const step = now => {
+            if (start === null) start = now;
+            const p = (now - start) / 1300;
+            if (p >= 1 || !c.isConnected) { c.remove(); return; }
+            size();
+            ctx.clearRect(0, 0, w, h);
+            field(ctx, w, h, 22, now / 1000, (1 - p) ** 1.8 * 0.9);
+            requestAnimationFrame(step);
+        };
+        requestAnimationFrame(step);
     }
 
-    if (canvas && reducedMotion) {
-        canvas.style.display = 'none';
+    function markLinked() {
+        $$('.linked-field').forEach(e => e.remove());
+        $$('.is-linked').forEach(e => e.classList.remove('is-linked'));
+        let id = location.hash.slice(1);
+        if (!id) return;
+        try { id = decodeURIComponent(id); } catch { /* keep raw */ }
+        const t = document.getElementById(id);
+        if (!t || !t.matches('[data-share]')) return;
+        t.classList.add('is-linked');
+        flash(t);
     }
 
-    class AsciiBorderManager {
-        constructor() {
-            this.charWidth = 0;
-            this.charHeight = 0;
-            this.resizeObserver = new ResizeObserver(entries => {
-                for (let entry of entries) {
-                    this.updateBorder(entry.target);
-                }
-            });
-            this.init();
-        }
-
-        init() {
-            document.fonts.ready.then(() => {
-                this.measureChar();
-                this.observeBoxes();
-            });
-
-            window.addEventListener('resize', () => {
-                this.measureChar();
-                this.updateAllBorders();
-            });
-        }
-
-        observeBoxes() {
-            const boxes = document.querySelectorAll('.ascii-box');
-            boxes.forEach(box => {
-                this.resizeObserver.observe(box);
-                this.updateBorder(box); 
-            });
-        }
-
-        measureChar() {
-            const span = document.createElement('span');
-            span.style.fontFamily = '"Hack", monospace';
-            span.style.fontSize = '16px';
-            span.style.lineHeight = '1';
-            span.style.position = 'absolute';
-            span.style.visibility = 'hidden';
-            span.style.whiteSpace = 'pre';
-            span.textContent = 'X';
-            document.body.appendChild(span);
-
-            const rect = span.getBoundingClientRect();
-            this.charWidth = rect.width;
-            this.charHeight = rect.height;
-
-            document.body.removeChild(span);
-
-            if (this.charWidth === 0) this.charWidth = 9.6; 
-            if (this.charHeight === 0) this.charHeight = 16;
-        }
-
-        updateAllBorders() {
-            document.querySelectorAll('.ascii-box').forEach(box => this.updateBorder(box));
-        }
-
-        updateBorder(box) {
-            let overlay = box.querySelector('.ascii-border-overlay');
-            if (!overlay) {
-                overlay = document.createElement('div');
-                overlay.className = 'ascii-border-overlay';
-                box.appendChild(overlay);
-            }
-
-            const rect = box.getBoundingClientRect();
-            const cols = Math.floor(rect.width / this.charWidth);
-            const rows = Math.floor(rect.height / this.charHeight);
-
-            if (cols < 2 || rows < 2) {
-                overlay.textContent = '';
-                return;
-            }
-
-            let border = '';
-
-            const TL = '┌';
-            const TR = '┐';
-            const BL = '└';
-            const BR = '┘';
-            const H = '─';
-            const V = '│';
-
-            border += TL + H.repeat(Math.max(0, cols - 2)) + TR + '\n';
-
-            const middleRow = V + ' '.repeat(Math.max(0, cols - 2)) + V + '\n';
-            border += middleRow.repeat(Math.max(0, rows - 2));
-
-            border += BL + H.repeat(Math.max(0, cols - 2)) + BR;
-
-            overlay.textContent = border;
-
-            overlay.style.fontFamily = '"Hack", monospace';
-            overlay.style.fontSize = '16px';
-            overlay.style.lineHeight = '1';
-            overlay.style.letterSpacing = '0px';
-            overlay.style.top = '0';
-            overlay.style.left = '0';
-        }
-    }
-
-    document.fonts.ready.then(() => {
-        new AsciiBorderManager();
+    /* ── copy-link buttons next to every shareable heading ───── */
+    $$('[data-share][id]').forEach(target => {
+        const heading = $('.label, h3, h2', target);
+        if (!heading || $('.share', heading)) return;
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'share';
+        b.textContent = '[#]';
+        b.title = 'copy a link to this';
+        b.setAttribute('aria-label', `copy link to ${heading.textContent.trim()}`);
+        b.addEventListener('click', async e => {
+            e.preventDefault();
+            const url = `${location.origin}${location.pathname}#${target.id}`;
+            history.replaceState(null, '', '#' + target.id);
+            markLinked();
+            toast((await copy(url)) ? 'link copied' : 'copy failed');
+        });
+        const aside = $('.aside', heading);
+        aside ? heading.insertBefore(b, aside) : heading.appendChild(b);
     });
 
-    const articlesGrid = document.getElementById('articles-grid');
-    const articleTitle = document.getElementById('article-title');
-
-    if (articlesGrid && typeof articles !== 'undefined') {
-        articlesGrid.innerHTML = articles.map(article => `
-            <article class="card writeup-card ascii-box" onclick="window.location.href='article.html?id=${article.id}'">
-                <div class="card-header">
-                    <span class="date">[ ${article.date} ]</span>
-                    <span class="category">/ ${article.category}</span>
-                </div>
-                <h3>${article.title}</h3>
-                <p>${article.description}</p>
-                <a href="article.html?id=${article.id}" class="read-more">> ./read</a>
-            </article>
-        `).join('');
-    }
-
-    if (articleTitle && typeof articles !== 'undefined') {
-        const urlParams = new URLSearchParams(window.location.search);
-        const articleId = urlParams.get('id');
-        const article = articles.find(a => a.id === articleId);
-
-        if (article) {
-            document.getElementById('article-category').textContent = article.category;
-            document.getElementById('article-title').textContent = article.title;
-            document.getElementById('article-date').textContent = article.date;
-            document.getElementById('article-readtime').textContent = article.readTime;
-            document.getElementById('article-body').innerHTML = article.content;
-            document.title = `${article.title} | Terminal`;
-        } else {
-            document.getElementById('article-body').innerHTML = '<p>> Error: Article data not found.</p>';
-        }
-    }
-
-    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-        anchor.addEventListener('click', function (e) {
-            const hash = this.getAttribute('href');
-            const target = document.querySelector(hash);
-            if (!target) return;
+    /* in-page links scroll, keep the URL linkable, and flash */
+    $$('a[href^="#"]').forEach(a => {
+        a.addEventListener('click', e => {
+            const hash = a.getAttribute('href');
+            if (hash.length < 2) return;
+            const t = document.getElementById(hash.slice(1));
+            if (!t) return;
             e.preventDefault();
-            target.scrollIntoView({ behavior: 'smooth' });
-            // keep the address bar in sync so the section stays linkable
+            t.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth' });
             history.pushState(null, '', hash);
             markLinked();
         });
     });
 
-    // ── highlight whatever the URL points at ─────────────────────
-
-    // A short burst of the same character field, a size up from the page
-    // background, fading to nothing over its run.
-    function flashField(el) {
-        if (reducedMotion) return;
-
-        el.querySelectorAll(':scope > .linked-field').forEach(old => old.remove());
-        if (!el.getBoundingClientRect().height) return;
-
-        const field = document.createElement('canvas');
-        field.className = 'linked-field';
-        field.setAttribute('aria-hidden', 'true');
-        el.appendChild(field);
-
-        const ctx = field.getContext('2d');
-        const dpr = Math.min(window.devicePixelRatio || 1, 2);
-        let width = 0;
-        let height = 0;
-
-        // The card grows when its screenshot loads, so the bitmap has to be
-        // re-cut to match or the glyphs stretch with it.
-        function syncSize() {
-            const rect = el.getBoundingClientRect();
-            const w = Math.round(rect.width);
-            const h = Math.round(rect.height);
-            if (w === width && h === height) return;
-
-            width = w;
-            height = h;
-            field.width = Math.round(w * dpr);
-            field.height = Math.round(h * dpr);
-
-            // resizing the bitmap resets the context
-            ctx.setTransform(1, 0, 0, 1, 0, 0);
-            ctx.scale(dpr, dpr);
-            ctx.font = '20px "Hack", monospace';
-            ctx.textAlign = 'center';
-            ctx.textBaseline = 'middle';
-        }
-
-        const DURATION = 1400;
-        // clock from the first painted frame: if rendering is held up (a slow
-        // stylesheet, a background tab) the flash should still play, not be
-        // counted as already finished
-        let started = null;
-
-        function step(now) {
-            if (started === null) started = now;
-
-            const progress = (now - started) / DURATION;
-            if (progress >= 1 || !field.isConnected) {
-                field.remove();
-                return;
-            }
-
-            syncSize();
-            ctx.clearRect(0, 0, width, height);
-            // ease out so it lingers a moment before disappearing
-            drawAsciiField(ctx, width, height, 28, now * 0.001, (1 - progress) ** 1.6 * 3);
-            requestAnimationFrame(step);
-        }
-
-        requestAnimationFrame(step);
-    }
-
-    function markLinked() {
-        document.querySelectorAll('.linked-field').forEach(el => el.remove());
-        document.querySelectorAll('.is-linked').forEach(el => el.classList.remove('is-linked'));
-
-        const raw = location.hash.slice(1);
-        if (!raw) return;
-
-        let id;
-        try {
-            id = decodeURIComponent(raw);
-        } catch (e) {
-            id = raw;
-        }
-
-        const target = document.getElementById(id);
-        if (!target || !target.matches('main section[id], main article[id]')) return;
-
-        // restart the flash if the same card is linked twice in a row
-        void target.offsetWidth;
-        target.classList.add('is-linked');
-        flashField(target);
-    }
-
     markLinked();
-    window.addEventListener('hashchange', markLinked);
-
-    // ── copy-link buttons ────────────────────────────────────────
-    // Every section and card with an id gets a [#] next to its heading that
-    // copies a direct link, e.g. /insomniac#lunaengineio
-
-    const toast = (() => {
-        let el, timer;
-        return message => {
-            if (!el) {
-                el = document.createElement('div');
-                el.className = 'copied-toast';
-                el.setAttribute('role', 'status');
-                el.setAttribute('aria-live', 'polite');
-                document.body.appendChild(el);
-            }
-            el.textContent = message;
-
-            // restart the animation even if the toast is already showing
-            el.classList.remove('is-visible');
-            void el.offsetWidth;
-            el.classList.add('is-visible');
-
-            clearTimeout(timer);
-            timer = setTimeout(() => el.classList.remove('is-visible'), 1800);
-        };
-    })();
-
-    async function copyText(text) {
-        try {
-            await navigator.clipboard.writeText(text);
-            return true;
-        } catch (err) {
-            // clipboard API needs a secure context; fall back to a scratch textarea
-            const scratch = document.createElement('textarea');
-            scratch.value = text;
-            scratch.setAttribute('readonly', '');
-            scratch.style.position = 'fixed';
-            scratch.style.opacity = '0';
-            document.body.appendChild(scratch);
-            scratch.select();
-            let ok = false;
-            try {
-                ok = document.execCommand('copy');
-            } catch (e) {
-                ok = false;
-            }
-            document.body.removeChild(scratch);
-            return ok;
-        }
-    }
-
-    document.querySelectorAll('main section[id], main article[id]').forEach(target => {
-        const heading = target.querySelector('h2, h3');
-        if (!heading || heading.querySelector('.share-link')) return;
-
-        const button = document.createElement('button');
-        button.type = 'button';
-        button.className = 'share-link';
-        button.textContent = '#';
-        button.title = 'Copy link to this section';
-        button.setAttribute('aria-label', `Copy link to ${heading.textContent.trim()}`);
-
-        button.addEventListener('click', async () => {
-            const url = `${location.origin}${location.pathname}#${target.id}`;
-            history.replaceState(null, '', '#' + target.id);
-            markLinked();
-            toast(await copyText(url) ? 'link copied' : 'copy failed');
-        });
-
-        heading.appendChild(button);
-    });
-});
+    addEventListener('hashchange', markLinked);
+})();
